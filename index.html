@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nu Metro Maputo · Cinema no Gloria Mall</title>
+<meta name="description" content="Nu Metro Maputo — filmes em cartaz, programação ao vivo, escolha de lugar e compra de bilhetes. Gloria Mall (AFECC), Av. da Marginal, Maputo.">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/logo/numetro-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800;900&family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000000;--ink2:#0b0a09;--card:#121216;--card2:#19191f;--line:#222229;--line2:#30303a;
+  --fg:#f5f2ec;--muted:#9a98a2;--dim:#5f5e68;
+  --red:#f48423;--red2:#ff9a40;--gold:#f8a65a;--gold2:#ffd2a6;--onbrand:#0a0a0a;--green:#3ee08f;
+  --accent:#f48423;--r:20px;--ease:cubic-bezier(.2,.8,.2,1);--ease2:cubic-bezier(.65,0,.35,1)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--fg);font-family:Archivo,system-ui,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+.disp{font-family:Outfit,system-ui,sans-serif;font-weight:800;line-height:.92;letter-spacing:-.035em}
+.serif{font-family:Outfit,system-ui,sans-serif;font-style:normal;font-weight:300;letter-spacing:-.03em;color:var(--red)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+[hidden]{display:none!important}
+.i{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.i.sm{width:14px;height:14px;vertical-align:-2px}.i.lg{width:26px;height:26px}
+.btn .i{margin:0 -2px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+::selection{background:var(--red);color:#000}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.01em;transition:.3s var(--ease);white-space:nowrap;position:relative;overflow:hidden}
+.btn-red{background:var(--red);color:var(--onbrand);box-shadow:0 10px 30px -12px #f48423cc}
+.btn-red::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-120%);transition:.7s var(--ease)}
+.btn-red:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 18px 40px -10px #f48423cc}
+.btn-red:hover::before{transform:translateX(120%)}
+.btn-line{border:1.5px solid #ffffff30;background:#ffffff06;backdrop-filter:blur(8px)}
+.btn-line:hover{background:var(--fg);color:#000;border-color:var(--fg)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1206}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px #d8b878aa}
+.btn-sm{padding:10px 18px;font-size:13px}
+.btn.off,.btn[disabled]{opacity:.3;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;padding:6px 11px;border-radius:99px;border:1px solid #ffffff26;background:#ffffff08;backdrop-filter:blur(8px);white-space:nowrap}
+.pill.age{border-color:var(--gold);color:var(--gold)}
+.pill.red{background:var(--red);border-color:var(--red);color:var(--onbrand)}
+.pill{flex-shrink:0}
+.pill.soon{border-style:dashed;color:var(--gold2);border-color:#d8b87866}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"★";font-size:13px;letter-spacing:0;color:var(--red)}
+
+/* loader */
+#intro{position:fixed;inset:0;z-index:300;background:var(--ink);display:grid;place-items:center;transition:opacity .8s var(--ease) .2s,visibility 0s 1s}
+#intro.done{opacity:0;visibility:hidden}
+#intro .ic{width:84px;margin:0 auto;animation:nIn 1s var(--ease) both}
+@keyframes nIn{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+#intro .l{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(44px,8vw,90px);text-transform:uppercase;letter-spacing:.02em;overflow:hidden}
+#intro .l span{display:inline-block;animation:up .9s var(--ease) both}
+#intro .l i{font-style:normal;color:var(--red)}
+#intro .bar{width:160px;height:2px;background:var(--line);margin:18px auto 0;overflow:hidden}
+#intro .bar::after{content:"";display:block;height:100%;width:40%;background:var(--red);animation:load 1s var(--ease2) infinite}
+@keyframes up{from{transform:translateY(110%)}}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;transition:.4s var(--ease)}
+header.solid{background:#060607d9;backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--line)}
+header.hide{transform:translateY(-100%)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:18px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:30px;width:auto;transition:.3s}
+.brand:hover img{filter:brightness(1.15)}
+.brand .wm{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.brand .wm i{font-style:normal;color:var(--red)}
+.brand .loc{font-size:9px;font-weight:800;letter-spacing:.34em;color:var(--muted);text-transform:uppercase;border-left:1px solid var(--line2);padding-left:14px;line-height:1.4}
+.links{display:flex;gap:30px;font-size:14px;font-weight:700}
+.links a{position:relative;opacity:.72;transition:.2s}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:2px;background:var(--red);transition:.35s var(--ease)}
+.links a:hover,.links a.cur{opacity:1}.links a:hover::after,.links a.cur::after{right:0}
+.hact{display:flex;gap:10px;align-items:center}
+.iconbtn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:.2s}
+.iconbtn:hover{background:var(--fg);color:#000}
+.iconbtn .n{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:var(--gold);color:#000;font-size:10px;font-weight:900;display:grid;place-items:center}
+.burger{display:none}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--red);width:0}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:120px 0 40px}
+.bd{position:absolute;inset:-60px;z-index:-3}
+.bd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(50px) saturate(1.5) brightness(.55);transform:scale(1.15);opacity:0;transition:opacity 1.4s ease}
+.bd img.on{opacity:1}
+.hvid{position:absolute;inset:0;z-index:-3;overflow:hidden;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.hvid.on{opacity:.62}
+.hvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.vctl{display:flex;gap:8px;align-items:center}
+.vctl button{height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);background:#0b0b0ecc;backdrop-filter:blur(12px);display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.04em;transition:.2s}
+.vctl button:hover{background:var(--fg);color:#000}
+.vctl button.on{background:var(--red);border-color:var(--red);color:#000}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 70% 50%,transparent 0,#06060799 55%,var(--ink) 100%),linear-gradient(0deg,var(--ink) 0%,transparent 30%),linear-gradient(90deg,var(--ink) 0%,#060607aa 40%,transparent 70%)}
+.beam{position:absolute;z-index:-1;top:-40%;left:50%;width:120vmax;height:180%;background:conic-gradient(from 194deg at 50% 0%,#fff0 0deg,#ffffff0c 9deg,#fff0 20deg);transform-origin:50% 0;animation:sweep 12s ease-in-out infinite alternate;pointer-events:none;mix-blend-mode:screen}
+@keyframes sweep{from{transform:translateX(-50%) rotate(-6deg)}to{transform:translateX(-50%) rotate(8deg)}}
+#dust{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(52px,7.2vw,118px);margin:20px 0 22px;text-shadow:0 10px 60px #0009}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(108%);transition:transform 1s var(--ease)}
+.hero.ready h1 .ln>span{transform:none}
+.hero .sub{font-size:.42em;display:block;margin-top:.15em}
+.hchips{display:flex;flex-wrap:wrap;gap:8px}
+.hero p.syn{max-width:560px;color:#d6d3cc;font-size:17px;margin-top:20px;transition:opacity .6s}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stage{position:relative;perspective:1400px;display:grid;place-items:center}
+.pcard{position:relative;width:min(390px,80%);aspect-ratio:2/3;border-radius:22px;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.pcard .face{position:absolute;inset:0;border-radius:22px;overflow:hidden;box-shadow:0 60px 120px -30px #000,0 0 0 1px #ffffff1c;opacity:0;transform:translateZ(0) scale(.94) rotateY(-12deg);transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
+.pcard .face.on{opacity:1;transform:none}
+.pcard .face img{width:100%;height:100%;object-fit:cover}
+.pcard .glare{position:absolute;inset:0;border-radius:22px;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),#ffffff38,transparent 45%);mix-blend-mode:overlay;pointer-events:none;transform:translateZ(40px)}
+.pcard .shadow{position:absolute;left:10%;right:10%;bottom:-40px;height:40px;background:radial-gradient(ellipse,var(--accent),transparent 70%);filter:blur(20px);opacity:.6;transition:background 1s}
+.hfoot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:54px;flex-wrap:wrap}
+.nextbox{display:flex;align-items:center;gap:16px;padding:14px 20px 14px 16px;border-radius:18px;background:#0b0b0ecc;border:1px solid var(--line2);backdrop-filter:blur(14px)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.8s infinite;flex:0 0 auto}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #f48423}70%{box-shadow:0 0 0 12px #f4842300}100%{box-shadow:0 0 0 0 #f4842300}}
+.nextbox small{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.nextbox b{font-size:15px}
+.nextbox .cd{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:22px;font-weight:700;color:var(--gold2);margin-left:8px;font-variant-numeric:tabular-nums}
+.thumbs{display:flex;gap:10px;align-items:flex-end}
+.thumbs button{width:58px;aspect-ratio:2/3;border-radius:10px;overflow:hidden;position:relative;opacity:.4;transition:.45s var(--ease);outline:2px solid transparent;outline-offset:2px}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button.on{opacity:1;outline-color:var(--red);transform:translateY(-8px) scale(1.06)}
+.thumbs .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--red);width:0}
+.thumbs button.on .bar{animation:fill var(--hero-ms,20s) linear forwards}
+.thumbs.paused button.on .bar{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;color:var(--muted);font-weight:800;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollcue i{width:1px;height:34px;background:linear-gradient(var(--fg),transparent);animation:drip 2s var(--ease2) infinite}
+@keyframes drip{from{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}to{transform:scaleY(0);transform-origin:bottom}}
+
+/* quick buy */
+.qb{position:relative;z-index:5;margin-top:-34px}
+.qbin{display:grid;grid-template-columns:auto 1.4fr 1fr 1fr auto;gap:10px;align-items:center;padding:12px;border-radius:24px;background:#121216ee;border:1px solid var(--line2);backdrop-filter:blur(20px);box-shadow:0 40px 80px -30px #000}
+.qbin .lab{padding:0 14px 0 10px;font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:20px;line-height:1}
+.qbin .lab small{display:block;font-family:Archivo,system-ui,sans-serif;font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:800}
+.sel{position:relative}
+.sel label{position:absolute;left:18px;top:9px;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.sel select{width:100%;appearance:none;-webkit-appearance:none;background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:26px 40px 10px 18px;font-weight:700;font-size:15px;cursor:pointer;transition:.2s}
+.sel select:hover,.sel select:focus{border-color:var(--line2);outline:none}
+.sel::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-75%) rotate(45deg);pointer-events:none}
+.qbin .btn{height:100%;min-height:58px;border-radius:16px}
+
+/* ticker */
+.ticker{margin-top:90px;background:var(--red);color:#000;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg) scale(1.02)}
+.ticker div{display:inline-block;padding:14px 0;animation:tick 44s linear infinite;font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.ticker span{margin:0 24px}.ticker span::before{content:"★";margin-right:24px;opacity:.55}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:120px 0;position:relative}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.head h2{font-size:clamp(46px,6.2vw,96px)}
+.head h2 .serif{font-size:1em;display:inline}
+.head p{max-width:420px;color:var(--muted)}
+.cnt{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);vertical-align:top;margin-left:10px}
+
+/* live board */
+#agora{padding-top:90px}
+.board{border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 24px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#f4842314,transparent 40%)}
+.bhead .clock{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.bhead .live{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.brow{display:grid;grid-template-columns:110px 48px 1.6fr 90px 1.2fr 140px;gap:18px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);transition:background .3s}
+.brow:last-child{border-bottom:0}
+.brow:hover{background:#ffffff05}
+.brow .t{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:22px;font-weight:700}
+.brow .t small{display:block;font-family:Archivo,system-ui,sans-serif;font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:800;text-transform:uppercase}
+.brow .im{width:48px;aspect-ratio:2/3;border-radius:7px;overflow:hidden}
+.brow .im img{width:100%;height:100%;object-fit:cover}
+.brow h4{font-size:17px;font-weight:800}
+.brow .m{font-size:12px;color:var(--muted)}
+.brow .h{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:28px;color:var(--dim)}
+.brow .h small{font-family:Archivo,system-ui,sans-serif;font-size:10px;letter-spacing:.2em;font-weight:800;margin-right:4px}
+.st{font-size:12px;font-weight:800}
+.st .pb{height:4px;border-radius:2px;background:var(--line2);margin-top:6px;overflow:hidden}
+.st .pb i{display:block;height:100%;background:var(--gold)}
+.st.run{color:var(--gold2)}
+.st.soon{color:var(--red2)}
+.st.flip{animation:flip .6s var(--ease)}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}}
+
+/* films */
+.films{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.film{position:relative;cursor:pointer}
+.poster{position:relative;aspect-ratio:2/3;border-radius:var(--r);overflow:hidden;transition:transform .6s var(--ease),box-shadow .6s;background:var(--card)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.poster::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffffff30,transparent 45%);opacity:0;transition:.3s;pointer-events:none}
+.film:hover .poster{box-shadow:0 50px 80px -34px var(--fc,#000),0 0 0 1px #ffffff26}
+.film:hover .poster::after{opacity:1}
+.film:hover .poster img{transform:scale(1.06)}
+.badges{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.badges span{font-size:10px;font-weight:900;letter-spacing:.06em;padding:5px 8px;border-radius:7px;background:#000c;backdrop-filter:blur(8px)}
+.badges .new{background:var(--red);color:#000}
+.badges .r{margin-left:auto;background:var(--gold);color:#000}
+.over{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:18px;background:linear-gradient(0deg,#000 5%,#000a 50%,#0000);opacity:0;transform:translateY(10px);transition:.45s var(--ease)}
+.film:hover .over,.film:focus-within .over{opacity:1;transform:none}
+.over .times{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.over .times span{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:700;padding:5px 8px;border-radius:8px;border:1px solid #ffffff33}
+.over .btn{width:100%}
+.poster .pv{position:absolute;inset:0;z-index:1;overflow:hidden;opacity:0;transition:opacity .8s ease;pointer-events:none;background:#000}
+.poster .pv.on{opacity:1}
+.poster .pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster .pvtag{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;gap:6px;align-items:center;font-size:10px;font-weight:800;letter-spacing:.12em;padding:6px 9px;border-radius:8px;background:#000b;opacity:0;transition:.4s}
+.poster .pv.on~.pvtag{opacity:1}
+/* trailers */
+#trailers{background:radial-gradient(ellipse at 20% 0%,#f484231a,transparent 55%),var(--ink)}
+.tgrid{display:grid;grid-template-columns:1.75fr 1fr;gap:20px;align-items:stretch}
+.tplayer{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000 center/cover;border:1px solid var(--line2);box-shadow:0 50px 100px -40px #000}
+.tplayer video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.tplayer .cover{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:linear-gradient(0deg,#000d,#0004);transition:opacity .6s}
+.tplayer .cover.off{opacity:0;pointer-events:none}
+.tplayer .cover span{width:86px;height:86px;border-radius:50%;background:var(--red);color:#000;display:grid;place-items:center;box-shadow:0 0 0 14px #f4842333;transition:.35s var(--ease)}
+.tplayer .cover:hover span{transform:scale(1.08)}
+.tinfo{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.tinfo h3{font-family:Outfit,system-ui,sans-serif;font-weight:800;font-size:30px;letter-spacing:-.02em;line-height:1}
+.tinfo .m{font-size:13px;color:var(--muted);margin-top:4px}
+.tinfo .acts{display:flex;gap:8px;flex-wrap:wrap}
+.tlist{display:flex;flex-direction:column;gap:8px;max-height:560px;align-self:start;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.titem{flex:0 0 auto;display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:left;position:relative;overflow:hidden;transition:.25s var(--ease)}
+.titem img{width:54px;aspect-ratio:2/3;object-fit:cover;border-radius:8px}
+.titem b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+.titem small{font-size:11px;color:var(--muted);font-weight:600}
+.titem .tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:7px;border:1px solid var(--line2);color:var(--muted)}
+.titem .tag.now{border-color:var(--red);color:var(--red)}
+.titem:hover{border-color:var(--line2);transform:translateX(-3px)}
+.titem.on{border-color:var(--red);background:#f4842312}
+.titem.on::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--tp,0%);background:var(--red);transition:width .5s linear}
+.titem .eq{display:none;gap:2px;align-items:flex-end;height:14px}
+.titem.on .eq{display:flex}
+.titem .eq i{width:3px;background:var(--red);border-radius:1px;animation:eq 1s ease-in-out infinite}
+.titem .eq i:nth-child(2){animation-delay:.2s}.titem .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.titem.on .tag{display:none}
+.film .info{padding:16px 4px 0}
+.film .info b{font-size:17px;font-weight:800;display:block}
+.film .info span{font-size:13px;color:var(--muted)}
+.film .nx{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--gold2);margin-top:4px;padding:0 4px}
+
+/* schedule */
+#programacao{background:var(--ink2)}
+.sbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px;align-items:center}
+.days{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 8px}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:0 0 auto;min-width:96px;padding:12px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left;transition:.3s var(--ease)}
+.days button small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.days button b{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:36px;line-height:1.05}
+.days button em{font-style:normal;font-size:11px;color:var(--muted);display:block}
+.days button:hover{border-color:var(--line2);transform:translateY(-2px)}
+.days button.on{background:var(--fg);color:#000;border-color:var(--fg)}
+.days button.on small,.days button.on em{color:#0009}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px}
+.seg button{padding:8px 14px;border-radius:99px;font-size:12px;font-weight:800;color:var(--muted);transition:.2s}
+.seg button.on{background:var(--red);color:var(--onbrand)}
+.sched{display:grid;gap:14px}
+.srow{display:grid;grid-template-columns:100px 1fr auto;gap:24px;align-items:center;padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:.35s var(--ease)}
+.srow:hover{border-color:var(--line2);transform:translateX(6px)}
+.srow .th{aspect-ratio:2/3;border-radius:12px;overflow:hidden;cursor:pointer}
+.srow .th img{width:100%;height:100%;object-fit:cover}
+.srow h3{font-size:23px;font-weight:900;letter-spacing:-.01em}
+.srow .m{font-size:13px;color:var(--muted);margin:2px 0 12px}
+.times{display:flex;gap:8px;flex-wrap:wrap}
+.time{min-width:96px;padding:10px 14px;border-radius:14px;border:1px solid #ffffff22;text-align:left;transition:.2s var(--ease);position:relative;overflow:hidden}
+.time b{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:17px;display:block}
+.time small{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.time:hover{border-color:var(--red);background:#f484231c;transform:translateY(-2px)}
+.time.soon{border-color:var(--gold)}.time.soon small{color:var(--gold2)}
+.time.run{opacity:.6;pointer-events:none;border-color:var(--gold)}
+.time.run small{color:var(--gold2)}
+.time .pg{position:absolute;left:0;bottom:0;height:3px;background:var(--gold)}
+.time.past{opacity:.25;pointer-events:none}.time.past b{text-decoration:line-through}
+.srow .hall{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:52px;color:var(--line2);line-height:1;text-align:right}
+.srow .hall small{display:block;font-family:Archivo,system-ui,sans-serif;font-size:10px;font-weight:800;letter-spacing:.22em;color:var(--dim)}
+/* timeline */
+.tl{border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:22px 22px 18px;overflow-x:auto}
+.tlin{min-width:880px;position:relative}
+.tlh{display:grid;grid-template-columns:90px 1fr;margin-bottom:10px}
+.tlh .hrs{position:relative;height:18px}
+.tlh .hrs span{position:absolute;transform:translateX(-50%);font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--dim)}
+.lane{display:grid;grid-template-columns:90px 1fr;align-items:center;height:74px;border-top:1px solid var(--line)}
+.lane .nm{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:22px;text-transform:uppercase}
+.lane .nm small{display:block;font-family:Archivo,system-ui,sans-serif;font-size:10px;color:var(--muted);letter-spacing:.14em;font-weight:800}
+.track{position:relative;height:56px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/14 - 1px),#ffffff08 calc(100%/14 - 1px) calc(100%/14))}
+.blk{position:absolute;top:4px;bottom:4px;border-radius:12px;padding:7px 10px;overflow:hidden;text-align:left;border:1px solid #ffffff22;transition:.25s var(--ease);background-size:cover;background-position:center}
+.blk::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000d,#0008)}
+.blk>*{position:relative}
+.blk b{display:block;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk small{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#ffffffbb}
+.blk:hover{transform:translateY(-3px);border-color:var(--red);z-index:2;box-shadow:0 16px 30px -10px #000}
+.blk.past{opacity:.3;pointer-events:none}
+.lane .none{font-size:12px;color:var(--dim);padding-left:12px}
+.nowline{position:absolute;top:0;bottom:0;width:2px;background:var(--red);z-index:3;pointer-events:none}
+.nowline::before{content:attr(data-t);position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--red);font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;color:#000}
+.empty{padding:60px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:var(--r)}
+.src{font-size:12px;color:var(--dim);margin-top:18px}
+.src a{text-decoration:underline}
+
+/* experience */
+.exp{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-auto-rows:minmax(210px,auto);gap:16px}
+.tile{position:relative;overflow:hidden;border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:30px;display:flex;flex-direction:column;justify-content:flex-end;transition:.4s var(--ease)}
+.tile:hover{border-color:var(--line2);transform:translateY(-4px)}
+.tile h4{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:40px;line-height:.95;margin-bottom:8px}
+.tile p{color:var(--muted);font-size:14px;max-width:340px}
+.tile .big{position:absolute;top:6px;right:22px;font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:150px;line-height:1;color:#ffffff07}
+.tile.t1{grid-row:span 2;background:radial-gradient(circle at 80% 0%,#f4842355,transparent 55%),var(--card)}
+.tile.t1 .big{font-size:340px;color:#f4842320;top:-40px}
+.tile svg.ic{width:36px;height:36px;margin-bottom:auto;color:var(--gold)}
+
+/* prices & offers */
+#precos{background:var(--ink2)}
+.prices{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px}
+.price{border-radius:var(--r);padding:32px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden}
+.price small{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.price .v{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:92px;line-height:1;margin:16px 0 6px}
+.price .v sup{font-size:24px;vertical-align:top;margin-left:6px;color:var(--muted)}
+.price p{color:var(--muted);font-size:14px}
+.price.alt{background:linear-gradient(140deg,var(--red2),var(--red) 45%,#a84d06);color:#0a0a0a;border-color:transparent}
+.price.alt small,.price.alt p,.price.alt .v sup{color:#000000b3}
+.price ul{list-style:none;display:grid;gap:12px;font-size:14px;margin-top:14px}
+.price li{display:flex;gap:12px}.price li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--red);margin-top:8px}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.offer{border-radius:var(--r);padding:28px;border:1px solid var(--line);background:linear-gradient(160deg,#1b1710,var(--card) 60%);position:relative;overflow:hidden}
+.offer h4{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:30px;line-height:1;margin:14px 0 8px}
+.offer p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.offer .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#f4842318;border:1px solid #f4842340;color:var(--red)}
+.offer .ic .i{width:24px;height:24px}
+
+/* soon */
+.soonwrap{position:relative}
+.soon{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:none}
+.soon::-webkit-scrollbar{display:none}
+.sc{flex:0 0 290px;scroll-snap-align:start;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:.4s var(--ease)}
+.sc:hover{transform:translateY(-6px);border-color:var(--line2)}
+.sc .art{position:relative;aspect-ratio:2/3;overflow:hidden}
+.sc .art img{width:100%;height:100%;object-fit:cover}
+.sc .art .date{position:absolute;top:14px;left:14px;background:#000c;backdrop-filter:blur(8px);border-radius:12px;padding:8px 12px;text-align:center;line-height:1}
+.sc .art .date b{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:30px;display:block}
+.sc .art .date small{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--gold2)}
+.sc .in{padding:18px}
+.sc h4{font-size:18px;font-weight:900}
+.sc .meta{font-size:12px;color:var(--muted)}
+.cdown{display:flex;gap:6px;margin:14px 0}
+.cdown span{flex:1;text-align:center;padding:8px 0;border-radius:10px;background:var(--ink);border:1px solid var(--line);font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.cdown small{display:block;font-family:Archivo,system-ui,sans-serif;font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.sc .btn{width:100%}
+.sc .art .pv{position:absolute;inset:0;z-index:1;overflow:hidden;opacity:0;transition:opacity .8s;background:#000}.sc .art .pv.on{opacity:1}
+.sc .art .pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc .art .date{z-index:2}.sc .art .pvtag{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;gap:6px;align-items:center;font-size:10px;font-weight:800;letter-spacing:.12em;padding:6px 9px;border-radius:8px;background:#000b;opacity:0;transition:.4s}.sc .art .pv.on~.pvtag{opacity:1}
+.arrows{display:flex;gap:8px}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+.vcard{border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:34px;display:grid;gap:22px}
+.vcard h5{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.vcard p{font-weight:600;font-size:16px}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px;margin-top:8px}
+.open i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:440px;background:#111}
+.mapcard{position:relative;display:block;transition:.3s var(--ease)}.mapcard:hover{border-color:var(--red)}.mapcard svg{position:absolute;inset:0;width:100%;height:100%}
+.mapcap{position:absolute;left:20px;bottom:20px;right:20px;padding:16px 18px;border-radius:16px;background:#000c;backdrop-filter:blur(10px);border:1px solid var(--line2)}.mapcap b{display:block;font-size:16px}.mapcap small{color:var(--muted);font-size:12px}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;filter:grayscale(1) invert(.9) contrast(.9)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:40px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-weight:800;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:28px;line-height:1;color:var(--red);transition:.35s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;max-width:700px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:80px 0 34px;color:var(--muted);font-size:14px;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.6fr;gap:34px}
+footer h6{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--fg);margin-bottom:14px}
+footer li{list-style:none;margin:8px 0}
+footer a:hover{color:var(--fg)}
+.news{display:flex;gap:8px;margin-top:12px}
+.news input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:13px 18px}
+.paylogos{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.paylogos span{font-size:11px;font-weight:900;letter-spacing:.06em;padding:6px 10px;border-radius:8px;border:1px solid var(--line2);color:var(--fg)}
+.hugelogo{width:100%;margin-top:56px;opacity:.07;user-select:none;pointer-events:none}
+.huge{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(70px,16vw,250px);line-height:.8;color:#ffffff06;margin-top:56px;white-space:nowrap;user-select:none}
+
+/* drawer */
+.scrim{position:fixed;inset:0;z-index:80;background:#000c;backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:.4s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:90;top:0;right:0;height:100%;width:min(1040px,100%);background:var(--ink2);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .6s var(--ease)}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;gap:16px;padding:16px 26px;border-bottom:1px solid var(--line)}
+.dh .mini{width:44px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;flex:0 0 auto;background:var(--card)}
+.dh .mini img{width:100%;height:100%;object-fit:cover}
+.dh h3{font-family:Outfit,system-ui,sans-serif;font-weight:800;font-size:24px;line-height:1.05;letter-spacing:-.02em}
+.dh .sub{font-size:13px;color:var(--muted)}
+.dh .timer{margin-left:auto;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px;font-weight:700;color:var(--gold2);padding:7px 12px;border-radius:99px;border:1px solid #d8b87855}
+.x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);flex:0 0 auto;margin-left:auto}
+.dh .timer:not([hidden])+.x{margin-left:0}
+.x:hover{background:var(--fg);color:#000}
+.steps{display:flex;gap:6px;padding:12px 26px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.steps span{flex:0 0 auto;font-size:12px;font-weight:800;padding:7px 13px;border-radius:99px;background:var(--card);color:var(--muted);white-space:nowrap;transition:.3s}
+.steps span.on{background:var(--red);color:var(--onbrand)}
+.steps span.done{color:var(--fg)}
+.db{flex:1;overflow-y:auto;padding:28px;scroll-behavior:smooth}
+.db>*{animation:fade .5s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.df{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 26px;border-top:1px solid var(--line);background:var(--ink)}
+.df .tot{font-size:13px;color:var(--muted);min-width:0}
+.df .tot b{display:block;color:var(--fg);font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:26px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.df .acts{display:flex;gap:8px}
+/* film detail */
+.fd{display:grid;grid-template-columns:290px 1fr;gap:36px}
+.fd .poster{box-shadow:0 40px 80px -30px #000}
+.fd h2{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:66px;line-height:.9;margin:10px 0 8px}
+.fd dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:14px;margin:22px 0}
+.fd dt{color:var(--muted)}
+.blk-t{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:30px 0 12px}
+.trailer{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000 center/cover;margin-top:22px;border:1px solid var(--line)}
+.trailer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.trailer button{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,#000c,#0005)}
+.trailer button span{color:#000;width:80px;height:80px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:24px;box-shadow:0 0 0 12px #f4842333;transition:.35s var(--ease)}
+.trailer button:hover span{transform:scale(1.1);box-shadow:0 0 0 20px #f4842322}
+/* seats */
+.hallbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.picker{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:28px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.q{display:flex;align-items:center;gap:10px}
+.q button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);font-weight:800;font-size:17px;transition:.2s}
+.q button:hover{border-color:var(--red);background:#f484231c}
+.q span{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-weight:700;min-width:24px;text-align:center}
+.small{font-size:12px;color:var(--muted)}
+.screenwrap{perspective:520px;margin:0 auto 38px;width:min(640px,92%)}
+.screen{height:58px;border-radius:50%/100% 100% 0 0;border-top:5px solid var(--fg);transform:rotateX(-32deg);box-shadow:0 -34px 70px -22px #ffffffbb inset;text-align:center;padding-top:16px;font-size:10px;font-weight:800;letter-spacing:.6em;color:var(--muted)}
+.hallscroll{overflow-x:auto;padding:4px 0 14px}
+.seats{display:grid;gap:8px;justify-content:center;min-width:max-content;margin:0 auto}
+.row{display:flex;align-items:center;justify-content:center;gap:6px}
+.row .lbl{width:26px;text-align:center;font-size:11px;font-weight:800;color:var(--dim);font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.seat{width:25px;height:24px;border-radius:8px 8px 4px 4px;background:var(--card2);border:1px solid var(--line2);font-size:9px;font-weight:800;color:transparent;transition:.15s;position:relative}
+.seat:hover{background:var(--line2);color:#fffb;transform:translateY(-2px)}
+.seat.sel{background:var(--red);border-color:var(--red2);color:#000;box-shadow:0 0 16px #f4842399}
+.seat.wc{background:#123a6b;border-color:#2b6cc4;width:42px}
+.seat.wc::before{content:"";position:absolute;inset:3px;background:#dbe7ff;-webkit-mask:var(--wc) center/contain no-repeat;mask:var(--wc) center/contain no-repeat}
+:root{--wc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='1.8'/%3E%3Cpath d='M12 7.5v5.5h5l2 5M12 10H8.5M9 12.5a5 5 0 1 0 6 6.3'/%3E%3C/svg%3E")}
+.seat.wc.sel{background:var(--red)}
+.seat.pop{animation:pop .35s var(--ease)}
+@keyframes pop{50%{transform:scale(1.4)}}
+.row.gapr{height:10px}
+.legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line2)}
+.exit{text-align:center;font-size:10px;letter-spacing:.3em;color:var(--dim);margin-top:16px;font-weight:800}
+.note{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1px dashed #d8b87866;background:#d8b8780a;font-size:13px;color:#e8dcc2;margin-top:18px}
+.note b{color:var(--gold2)}
+.note::before{content:"";flex:0 0 7px;height:7px;border-radius:2px;background:var(--red);transform:rotate(45deg);margin-top:6px}
+/* qty rows */
+.qty{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:10px;transition:.2s}
+.qty.dis{opacity:.55}
+.qty .l b{display:block;font-size:16px}
+.qty .l small{color:var(--muted);font-size:12px}
+.qty .pr{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:700;margin-right:10px}
+/* pay */
+.paygrid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+.methods{display:grid;gap:10px}
+.method{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);text-align:left;transition:.2s var(--ease)}
+.method:hover{border-color:var(--line2)}
+.method.on{border-color:var(--red);background:#f4842312}
+.method .lg{border:1px solid #ffffff14;width:52px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:900;letter-spacing:.02em;flex:0 0 auto}
+.method b{display:block;font-size:15px}
+.method small{color:var(--muted);font-size:12px}
+.method .rad{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);flex:0 0 auto}
+.method.on .rad{border:6px solid var(--red)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;color:var(--muted);font-weight:700}
+.field input{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;font-size:15px}
+.field input:focus{outline:none;border-color:var(--red)}
+.box{border-radius:18px;background:var(--card);border:1px solid var(--line);padding:22px;font-size:14px}
+.box h5{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.box .ln{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.box .ln span:last-child{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:700;text-align:right}
+.box .t{border-top:1px dashed var(--line2);margin-top:10px;padding-top:12px;font-weight:900;font-size:17px}
+.gw{margin-top:14px;padding:20px;border-radius:16px;background:var(--ink);border:1px solid var(--line)}
+.gw h6{font-size:15px;margin-bottom:6px}
+.processing{display:grid;place-items:center;text-align:center;gap:18px;padding:60px 0}
+.spinner{width:64px;height:64px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--red);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ticket */
+.donegrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.ticket{border-radius:22px;overflow:hidden;background:var(--fg);color:#111;position:relative;box-shadow:0 40px 90px -30px #f4842399;animation:tin .8s var(--ease)}
+@keyframes tin{from{transform:translateY(30px) rotate(-3deg);opacity:0}}
+.ticket .top{position:relative;height:170px;overflow:hidden}
+.ticket .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.ticket .top h4 img{position:static;width:auto;height:14px;object-fit:contain}
+.ticket .top::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,#0000 70%)}
+.ticket .top h4{position:absolute;left:22px;bottom:16px;z-index:1;color:#fff;font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:38px;line-height:.9}
+.ticket .top h4 small{display:block;font-family:Archivo,system-ui,sans-serif;font-size:10px;letter-spacing:.24em;font-weight:800;opacity:.8;margin-bottom:6px}
+.ticket .bdy{padding:22px 24px;position:relative}
+.ticket .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.ticket .g small{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0008}
+.ticket .g b{font-size:17px}
+.ticket .cut{border-top:2px dashed #0002;margin:20px -24px 18px;position:relative}
+.ticket .cut::before,.ticket .cut::after{content:"";position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:var(--ink2)}
+.ticket .cut::before{left:-14px}.ticket .cut::after{right:-14px}
+.ticket .qr{display:flex;align-items:center;gap:16px}
+.ticket canvas{width:110px;height:110px;image-rendering:pixelated;flex:0 0 auto}
+.ticket .code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px;font-weight:700;letter-spacing:.1em}
+.ticket .wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+.ticket .wm span{transform:rotate(-24deg);font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:44px;color:#f484232a;white-space:nowrap;letter-spacing:.04em}
+.mytix{display:grid;gap:12px}
+.mytix .it{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.mytix .it img{width:44px;aspect-ratio:2/3;border-radius:7px;object-fit:cover}
+.mytix .it .btn{margin-left:auto}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:150}
+.demo{position:fixed;left:16px;bottom:16px;z-index:130;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:99px;background:#000d;border:1px solid var(--line2);backdrop-filter:blur(10px);font-size:12px;font-weight:700;color:var(--muted)}
+.demo b{color:var(--red)}.demo button{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}.demo button:hover{background:var(--fg);color:#000}
+.toast{position:fixed;left:50%;bottom:26px;z-index:160;transform:translate(-50%,200px);visibility:hidden;background:var(--fg);color:#000;font-weight:800;font-size:14px;padding:13px 24px;border-radius:99px;transition:.45s var(--ease);box-shadow:0 20px 40px -10px #000;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+/* modal generic (versão oficial) */
+.modal{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:20px;background:#000b;backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:.3s}
+.modal.on{opacity:1;pointer-events:auto}
+.modal .mc{width:min(460px,100%);border-radius:24px;background:var(--card);border:1px solid var(--line2);padding:32px;transform:translateY(20px) scale(.97);transition:.4s var(--ease);text-align:center}
+.modal.on .mc{transform:none}
+.modal .mc .ic{width:64px;height:64px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:#f4842318;border:1px solid #f4842355;color:var(--red)}
+.modal .mc .ic .i{width:28px;height:28px}
+.modal .mc h4{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:34px;line-height:1;margin:14px 0 10px}
+.modal .mc p{color:var(--muted);font-size:14px;margin-bottom:22px}
+.reveal{opacity:0;transform:translateY(46px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.stagger>*{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.stagger.in>*{opacity:1;transform:none}
+
+@media (max-width:1100px){.films{grid-template-columns:repeat(3,1fr)}.prices{grid-template-columns:1fr 1fr}.prices .price:last-child{grid-column:span 2}.brow{grid-template-columns:90px 44px 1.6fr 1.2fr 120px}.brow .h{display:none}.qbin{grid-template-columns:1fr 1fr 1fr auto}.qbin .lab{display:none}}
+@media (max-width:900px){
+  .tgrid{grid-template-columns:1fr}.tlist{max-height:none;flex-direction:row;overflow-x:auto}.titem{flex:0 0 260px}
+  .vctl .lbl{display:none}
+  .links{position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:20px;padding:26px 28px;background:var(--ink);border-bottom:1px solid var(--line);display:none}
+  .links.open{display:flex}
+  .burger{display:grid}
+  .hact .btn-red{display:none}
+  .hgrid{grid-template-columns:1fr}
+  .stage{display:none}
+  .films{grid-template-columns:repeat(2,1fr)}
+  .exp{grid-template-columns:1fr 1fr}.tile.t1{grid-column:span 2;grid-row:auto}
+  .visit,.faq,.fd,.paygrid,.donegrid{grid-template-columns:1fr}
+  .fd .poster{max-width:250px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .offers{grid-template-columns:1fr}
+  .srow{grid-template-columns:78px 1fr}.srow .hall{display:none}
+  .qbin{grid-template-columns:1fr 1fr}.qbin .btn{grid-column:span 2}
+  .brow{grid-template-columns:70px 40px 1fr 110px}.brow .mm{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  section{padding:80px 0}
+  .films{gap:14px}
+  .film .over{display:none}
+  .prices{grid-template-columns:1fr}.prices .price:last-child{grid-column:auto}
+  .exp{grid-template-columns:1fr}.tile.t1{grid-column:auto}
+  .fgrid{grid-template-columns:1fr}
+  .brand .loc,.thumbs,.scrollcue{display:none}
+  .qbin{grid-template-columns:1fr}.qbin .btn{grid-column:auto}
+  .srow{grid-template-columns:62px 1fr;gap:14px;padding:12px}
+  .time{min-width:80px;padding:8px 10px}
+  .brow{grid-template-columns:64px 1fr 92px;gap:10px;padding:12px 16px}.brow .im{display:none}
+  .seat{width:19px;height:19px;border-radius:5px 5px 3px 3px}.seat.wc{width:32px}
+  .row{gap:4px}.seats{gap:6px}
+  .db{padding:18px}.dh,.df,.steps{padding-left:18px;padding-right:18px}
+  .dh .timer{display:none}
+  .df{flex-direction:column;align-items:stretch}.df .acts .btn{flex:1}
+  .ticket .g{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .ln>span,.reveal,.stagger>*{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div style="text-align:center"><img class="ic" src="assets/logo/numetro-icon.png" alt=""><div class="bar"></div></div></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand" id="brand" aria-label="Nu Metro Maputo — início"></a>
+    <nav class="links" id="links">
+      <a href="#agora">Agora</a>
+      <a href="#cartaz">Em cartaz</a>
+      <a href="#trailers">Trailers</a>
+      <a href="#programacao">Programação</a>
+      <a href="#precos">Preços</a>
+      <a href="#brevemente">Brevemente</a>
+      <a href="#visitar">Visitar</a>
+    </nav>
+    <div class="hact">
+      <button class="iconbtn" id="myTix" aria-label="Os meus bilhetes" title="Os meus bilhetes"><i data-i="ticket"></i><span class="n" id="tixN" hidden>0</span></button>
+      <a href="#programacao" class="btn btn-red btn-sm">Comprar bilhete</a>
+      <button class="iconbtn burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i data-i="menu"></i></button>
+    </div>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="bd" id="bd"></div>
+    <div class="hvid" id="hvid"><video id="heroV" muted playsinline preload="auto" aria-hidden="true"></video></div>
+    <div class="beam"></div>
+    <canvas id="dust"></canvas>
+    <div class="wrap" style="width:100%">
+      <div class="hgrid">
+        <div>
+          <span class="eyebrow" id="hTag"></span>
+          <h1 class="disp" id="hTitle"></h1>
+          <div class="hchips" id="hChips"></div>
+          <p class="syn" id="hSyn"></p>
+          <div class="hcta">
+            <button class="btn btn-red" id="hBuy">Escolher lugar <i data-i="arrowR"></i></button>
+            <button class="btn btn-line" id="hInfo"><i data-i="play"></i> Trailer e detalhes</button>
+          </div>
+        </div>
+        <div class="stage" id="stage"><div class="pcard" id="pcard"><div class="glare"></div><div class="shadow" id="pshadow"></div></div></div>
+      </div>
+      <div class="hfoot">
+        <div class="nextbox" id="hNext"></div>
+        <div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
+          <div class="vctl"><button id="hSound" aria-pressed="false"><i data-i="volOff"></i><span class="lbl">Som</span></button><button id="hPause" aria-pressed="false" aria-label="Pausar"><i data-i="pause"></i></button></div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+      </div>
+    </div>
+    <div class="scrollcue">SCROLL<i></i></div>
+  </section>
+
+  <div class="qb"><div class="wrap">
+    <form class="qbin" id="qb" onsubmit="return false">
+      <div class="lab">Compra<br>rápida<small>3 cliques</small></div>
+      <div class="sel"><label for="qF">Filme</label><select id="qF"></select></div>
+      <div class="sel"><label for="qD">Dia</label><select id="qD"></select></div>
+      <div class="sel"><label for="qT">Sessão</label><select id="qT"></select></div>
+      <button class="btn btn-red" id="qGo">Escolher lugares <i data-i="arrowR"></i></button>
+    </form>
+  </div></div>
+
+  <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+  <section id="agora">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="eyebrow">Actualizado ao segundo</span><h2 class="disp">Agora no <span class="serif">Nu Metro</span></h2></div>
+        <p>As próximas sessões, por ordem. O quadro actualiza-se sozinho: o que está a decorrer, o que começa a seguir e quanto falta.</p>
+      </div>
+      <div class="board reveal">
+        <div class="bhead"><div class="live"><span class="dot"></span>Ao vivo · Maputo</div><div class="clock" id="clock">--:--:--</div></div>
+        <div id="board"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cartaz">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="eyebrow">Esta semana no grande ecrã</span><h2 class="disp">Em cartaz<span class="cnt" id="nF"></span></h2></div>
+        <p>Passa o rato por cima de um cartaz para ver as sessões de hoje, o trailer e comprar em segundos.</p>
+      </div>
+      <div class="films" id="films"></div>
+    </div>
+  </section>
+
+  <section id="trailers">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="eyebrow">Sala de projecção</span><h2 class="disp">Trailers <span class="serif">em sequência</span></h2></div>
+        <p>Os trailers oficiais de todos os filmes em cartaz e das próximas estreias, um a seguir ao outro. Escolhe um na lista para saltar directamente.</p>
+      </div>
+      <div class="tgrid reveal">
+        <div>
+          <div class="tplayer" id="tplayer"><video id="mainV" playsinline controls preload="metadata"></video><button class="cover" id="tcover" aria-label="Reproduzir trailer"><span><i data-i="play" class="lg"></i></span></button></div>
+          <div class="tinfo"><div><h3 id="tTitle"></h3><div class="m" id="tMeta"></div></div><div class="acts" id="tActs"></div></div>
+        </div>
+        <div class="tlist" id="tlist"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programacao">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="eyebrow">Escolhe o dia e a hora</span><h2 class="disp">Programação</h2></div>
+        <p>Vê por filme ou pela grelha das quatro salas. As sessões que já terminaram e as que estão a decorrer marcam-se sozinhas.</p>
+      </div>
+      <div class="sbar">
+        <div class="days" id="days" role="tablist"></div>
+        <div class="ctrls">
+          <div class="seg" id="period"><button data-p="all" class="on">Todas</button><button data-p="m">Manhã</button><button data-p="t">Tarde</button><button data-p="n">Noite</button></div>
+          <div class="seg" id="view"><button data-v="list" class="on">Lista</button><button data-v="grid">Grelha das salas</button></div>
+        </div>
+      </div>
+      <div id="sched"></div>
+      <p class="src">Horários publicados pela Nu Metro para Maputo (<a href="https://content.numetro.co.za/schedule.php?cineplex_id=35" target="_blank" rel="noopener">programação oficial</a>). Podem sofrer alterações. <span id="schedNote"></span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head reveal"><div><span class="eyebrow">A sala de cinema de Maputo</span><h2 class="disp">Mais do que<br><span class="serif">um filme</span></h2></div></div>
+      <div class="exp stagger">
+        <div class="tile t1"><span class="big">4</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+          <h4>Quatro salas<br>digitais</h4><p>Um multiplex no 2.º andar do Gloria Mall, com estreias de Hollywood, cinema para a família, Bollywood e cinema nacional.</p></div>
+        <div class="tile"><span class="big">K→A</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M3 11h18v6H3zM6 17v3M18 17v3"/></svg>
+          <h4>O teu lugar</h4><p>Lugares numerados, da fila K (junto ao ecrã) à fila A. Escolhe antes de sair de casa.</p></div>
+        <div class="tile">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 7h2v2H9zM13 7h2v2h-2zM9 11h2v2H9zM13 11h2M10.5 18h3"/></svg>
+          <h4>Bilhete no telemóvel</h4><p>Compra online e mostra o código QR à entrada da sala, sem filas nem papel.</p></div>
+        <div class="tile">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="4" r="2"/><path d="M12 7v6h5l2 6M12 10H8"/><path d="M9 13a5 5 0 1 0 6 6"/></svg>
+          <h4>Acessível</h4><p>Lugares para cadeira de rodas na última fila (AW1 e AW2).</p></div>
+        <div class="tile">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <h4>V.O. legendada</h4><p>Filmes na língua original, com legendas, incluindo Bollywood em hindi.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="precos">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="eyebrow">Bilheteira</span><h2 class="disp">Preços <span class="serif">& ofertas</span></h2></div>
+        <p>Todos os filmes desta semana são exibidos em 2D.</p></div>
+      <div class="prices stagger">
+        <div class="price alt"><small>Sessão 2D · adulto</small><div class="v"><span data-count="450">0</span><sup>MT</sup></div><p>Preço máximo de referência por bilhete.</p></div>
+        <div class="price"><small>Sessão 3D · adulto</small><div class="v"><span data-count="555">0</span><sup>MT</sup></div><p>Preço máximo de referência, quando há sessões em 3D.</p></div>
+        <div class="price">
+          <small>Bom saber</small>
+          <ul>
+            <li><span>Tarifas para criança, estudante e sénior<br><span class="pill soon" style="margin-top:6px">Versão oficial</span></span></li>
+            <li>Valores de referência publicados pela Nu Metro Maputo (2024). Confirma na bilheteira.</li>
+            <li>Dúvidas: <a href="tel:+258850243420" style="text-decoration:underline">85 024 3420</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="offers stagger">
+        <div class="offer"><span class="ic"><i data-i="gift"></i></span><span class="pill soon" style="float:right">Versão oficial</span><h4>Vale-oferta</h4><p>Oferece cinema a quem gostas, em formato digital, com valor à escolha.</p><button class="btn btn-line btn-sm" data-soon="Vales-oferta">Saber mais</button></div>
+        <div class="offer"><span class="ic"><i data-i="star"></i></span><span class="pill soon" style="float:right">Versão oficial</span><h4>Clube Nu Metro</h4><p>Pontos por cada bilhete, ante-estreias e ofertas para membros.</p><button class="btn btn-line btn-sm" data-soon="Clube Nu Metro">Saber mais</button></div>
+        <div class="offer"><span class="ic"><i data-i="users"></i></span><span class="pill soon" style="float:right">Versão oficial</span><h4>Eventos privados</h4><p>Aniversários, empresas e escolas: aluga uma sala só para o teu grupo.</p><button class="btn btn-line btn-sm" data-soon="Pedido de eventos privados">Pedir proposta</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="brevemente">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="eyebrow">Prepara a pipoca</span><h2 class="disp">Brevemente</h2></div>
+        <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-end"><p style="text-align:right">Próximas estreias da Nu Metro. As datas em Maputo podem ser diferentes.</p>
+        <div class="arrows"><button class="iconbtn" id="sPrev" aria-label="Anterior"><i data-i="arrowL"></i></button><button class="iconbtn" id="sNext" aria-label="Seguinte"><i data-i="arrowR"></i></button></div></div></div>
+      <div class="soonwrap reveal"><div class="soon" id="soon"></div></div>
+    </div>
+  </section>
+
+  <section id="visitar" style="background:var(--ink2)">
+    <div class="wrap">
+      <div class="head reveal"><div><span class="eyebrow">Como chegar</span><h2 class="disp">Visita-<span class="serif">nos</span></h2></div></div>
+      <div class="visit reveal">
+        <div class="vcard">
+          <div><h5>Morada</h5><p>Gloria Mall (AFECC), 2.º andar<br>Av. da Marginal, esq. Rua Ten. Gen. Osvaldo Tanzama, 1100<br>Maputo, Moçambique</p></div>
+          <div><h5>Horário</h5><p>Segunda a domingo · 10:00 – 21:00</p><span class="open" id="openNow"></span></div>
+          <div><h5>Contactos</h5><p><a href="tel:+258850243420">+258 85 024 3420</a><br><a href="tel:+258861246362">+258 86 124 6362</a><br><a href="mailto:maputo@numetro.co.za">maputo@numetro.co.za</a></p></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-red btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=-25.9553,32.6074"><i data-i="pin"></i> Como chegar</a>
+            <a class="btn btn-line btn-sm" target="_blank" rel="noopener" data-social="ig"><i data-i="instagram"></i> Instagram</a>
+            <a class="btn btn-line btn-sm" target="_blank" rel="noopener" data-social="fb"><i data-i="facebook"></i> Facebook</a>
+          </div>
+        </div>
+        <a class="map mapcard" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=-25.9553,32.6074" aria-label="Abrir localização no Google Maps">
+          <svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="440" fill="#0d0c0b"/>
+            <path d="M0 330 C120 300 200 360 320 320 S520 250 600 270 V440 H0Z" fill="#0b1b24"/><path d="M0 330 C120 300 200 360 320 320 S520 250 600 270" fill="none" stroke="#1e3a48" stroke-width="3"/>
+            <g stroke="#26231f" stroke-width="10" fill="none"><path d="M-10 300 C150 270 260 300 610 230"/><path d="M90 -10 L170 300"/><path d="M300 -10 L330 310"/><path d="M470 -10 L430 260"/><path d="M-10 120 L610 80"/><path d="M-10 210 L610 160"/></g>
+            <g stroke="#1a1816" stroke-width="5" fill="none"><path d="M0 40 L600 10"/><path d="M220 -10 L250 300"/><path d="M380 -10 L380 300"/><path d="M540 -10 L520 250"/></g>
+            <text x="420" y="350" fill="#2d5466" font-family="Archivo,sans-serif" font-size="14" letter-spacing="4">BAÍA DE MAPUTO</text>
+            <text x="40" y="262" fill="#5f5e68" font-family="Archivo,sans-serif" font-size="12" letter-spacing="2" transform="rotate(-9 40 262)">AV. DA MARGINAL</text>
+            <circle cx="330" cy="236" r="60" fill="#f48423" opacity=".12"><animate attributeName="r" values="20;70;20" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".35;0;.35" dur="3s" repeatCount="indefinite"/></circle>
+            <path d="M330 236c0 0-26-24-26-44a26 26 0 0 1 52 0c0 20-26 44-26 44z" fill="#f48423"/><circle cx="330" cy="192" r="9" fill="#000"/></svg>
+          <span class="mapcap"><b>Nu Metro · Gloria Mall</b><small>-25.9553, 32.6074 · Toca para abrir no Google Maps</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ajuda">
+    <div class="wrap faq">
+      <div class="reveal"><span class="eyebrow">Ajuda</span><h2 class="disp" style="font-size:clamp(54px,7vw,100px)">Perguntas<br><span class="serif">frequentes</span></h2></div>
+      <div class="reveal">
+        <details><summary>Como compro um bilhete online?</summary><p>Escolhe a sessão (pela Compra rápida, pelo quadro “Agora” ou pela Programação). Depois marca os lugares no mapa da sala, escolhe os bilhetes e paga com M-Pesa, e-Mola, mKesh ou cartão. O bilhete com código QR fica guardado em “Os meus bilhetes”.</p></details>
+        <details><summary>Preciso de imprimir o bilhete?</summary><p>Não. Basta mostrares o código QR no telemóvel à entrada da sala.</p></details>
+        <details><summary>O que significam as classificações (13, 16, PG, L, V…)?</summary><p>O número é a idade mínima recomendada e “PG” significa acompanhamento parental. As letras indicam o conteúdo: L — linguagem, V — violência, H — terror, D — drogas, S — sexo, N — nudez, P — preconceito. Pode ser pedida identificação à entrada.</p></details>
+        <details><summary>Onde vejo os trailers?</summary><p>Na secção Trailers, os trailers oficiais passam em sequência. Também podes passar o rato por cima de um cartaz para ver uma pré-visualização, ou abrir os detalhes de qualquer filme.</p></details>
+        <details><summary>Os filmes são dobrados?</summary><p>Não. Os filmes são exibidos na versão original (inglês ou hindi) com legendas.</p></details>
+        <details><summary>Posso trocar ou cancelar?</summary><p>Contacta a bilheteira pelo +258 85 024 3420 ou maputo@numetro.co.za. Trocas sujeitas a disponibilidade.</p></details>
+        <details><summary>Há estacionamento?</summary><p>Sim, o Gloria Mall tem parque de estacionamento para clientes.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a href="#top" class="brand" id="brand2"></a><p style="margin-top:16px;max-width:330px">O cinema de Maputo. Quatro salas no Gloria Mall, Avenida da Marginal.</p>
+        <div class="paylogos"><span>M-PESA</span><span>e-MOLA</span><span>mKESH</span><span>VISA</span><span>MASTERCARD</span></div>
+        <div style="display:flex;gap:10px;margin-top:18px"><a class="iconbtn" target="_blank" rel="noopener" data-social="ig" aria-label="Instagram Nu Metro Maputo"><i data-i="instagram"></i></a><a class="iconbtn" target="_blank" rel="noopener" data-social="fb" aria-label="Facebook Nu Metro Maputo"><i data-i="facebook"></i></a></div></div>
+      <div><h6>Cinema</h6><ul><li><a href="#agora">Agora</a></li><li><a href="#cartaz">Em cartaz</a></li><li><a href="#programacao">Programação</a></li><li><a href="#brevemente">Brevemente</a></li><li><a href="#precos">Preços</a></li></ul></div>
+      <div><h6>Contacto</h6><ul><li><a href="tel:+258850243420">85 024 3420</a></li><li><a href="tel:+258861246362">86 124 6362</a></li><li><a href="mailto:maputo@numetro.co.za">maputo@numetro.co.za</a></li><li><a target="_blank" rel="noopener" data-social="ig">Instagram</a></li><li><a target="_blank" rel="noopener" data-social="fb">Facebook</a></li></ul></div>
+      <div><h6>Estreias no teu e-mail</h6><p>Programação e promoções, todas as semanas.</p>
+        <form class="news" id="news"><input type="email" required placeholder="O teu e-mail" aria-label="E-mail"><button class="btn btn-red btn-sm">Subscrever</button></form></div>
+    </div>
+    <p style="margin-top:46px;font-size:12px">© 2026 Nu Metro Maputo · Proposta de website. Pagamentos online e emissão de bilhetes disponíveis na versão oficial.</p>
+    <img class="hugelogo" src="assets/logo/numetro-wordmark.png" alt="" aria-hidden="true">
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="dh"><div class="mini" id="dMini"></div><div><h3 id="dTitle"></h3><div class="sub" id="dSub"></div></div><span class="timer" id="dTimer" hidden></span><button class="x" id="dClose" aria-label="Fechar"><i data-i="close"></i></button></div>
+  <div class="steps" id="steps"></div>
+  <div class="db" id="dBody"></div>
+  <div class="df" id="dFoot"></div>
+</aside>
+<div class="modal" id="modal"><div class="mc"><div class="ic"><i data-i="sparkle"></i></div><h4 id="mT"></h4><p id="mP"></p><button class="btn btn-red" id="mOk">Entendido</button></div></div>
+<div class="demo" id="demo"><span><b>Demonstração</b> · proposta de website, não é o site oficial</span><button aria-label="Fechar aviso" onclick="this.parentElement.remove()"><i data-i="close" class="sm"></i></button></div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+/* =================================================================
+   CONFIGURAÇÃO
+   ================================================================= */
+const LOGO="assets/logo/numetro-wordmark.png";     // logótipo oficial Nu Metro (wordmark)
+const LOGO_ICON="assets/logo/numetro-icon.png"; // símbolo "N" com estrela
+const CIN=39;             // id do cinema no sistema Nu Metro (Maputo)
+const POSTERS={"fk": {"src": "assets/posters/fk.webp"}, "hx": {"src": "assets/posters/hx.webp"}, "vp": {"src": "assets/posters/vp.webp"}, "rm": {"src": "assets/posters/rm.webp"}, "cat": {"src": "assets/posters/cat.webp"}, "av": {"src": "assets/posters/av.webp"}, "dn": {"src": "assets/posters/dn.webp"}, "vn": {"src": "assets/posters/vn.webp"}, "cb": {"src": "assets/posters/cb.webp"}};
+const PRICES=[            // null = tarifa a definir na versão oficial
+ {k:"ad",n:"Adulto",d:"Preço de referência 2D",p:450},
+ {k:"cr",n:"Criança",d:"Até 12 anos",p:null},
+ {k:"es",n:"Estudante",d:"Com cartão válido",p:null},
+ {k:"se",n:"Sénior",d:"Maiores de 60",p:null}
+];
+const SOCIAL={ig:"https://www.instagram.com/numetromaputo/",fb:"https://www.facebook.com/numetromaputo/"}; // ← confirmar o @ do Instagram
+const HERO_MS=20000; // tempo de cada filme no destaque (ms)
+const FILMS=[
+ {id:"fk",mid:7123,title:"Focker-in-Law",tag:"Estreia · Comédia",genre:["Comédia"],min:106,age:"13",desc:"L V",hall:1,fmt:"2D",lang:"Inglês · legendado",
+  dir:"John Hamburg",cast:"Robert De Niro, Ben Stiller, Ariana Grande, Owen Wilson, Blythe Danner",rel:"2026-11-27",yt:"QiK8gJyfb-A",
+  syn:"Henry, o filho de Greg Focker, traz a namorada — uma negociadora de reféns do FBI — para conhecer a família. Greg fica nervoso quando Henry anuncia que a quer pedir em casamento.",
+  s:{"2026-11-29":[["20:00",42802]],"2026-11-30":[["11:30",42811],["14:30",42812],["17:15",42813],["20:00",42814]],"2026-12-01":[["11:30",42823],["14:30",42824],["17:15",42825],["20:00",42826]],"2026-12-02":[["11:30",42835],["14:30",42836],["17:15",42837],["20:00",42838]],"2026-12-03":[["11:30",42847],["14:30",42848],["17:15",42849],["20:00",42850]]}},
+ {id:"hx",mid:7149,title:"Hexed",tag:"Estreia · Família",genre:["Animação","Fantasia"],min:109,age:"PG",desc:"",hall:2,fmt:"2D",lang:"Inglês · legendado",
+  dir:"Fawn Veerasunthorn, Jason Hand",cast:"Hailee Steinfeld, Rashida Jones, Jodie Foster, Walton Goggins, Tracey Ullman, Stephen Fry",rel:"2026-11-27",yt:"Up5LQP3vy4I",
+  syn:"Uma adolescente pouco convencional descobre poderes mágicos secretos que a levam a Hexe, um vasto reino de bruxas. Com a mãe, vai desvendar mistérios de família que podem mudar o mundo das bruxas para sempre.",
+  s:{"2026-11-29":[["19:30",42806]],"2026-11-30":[["11:00",42815],["14:00",42816],["16:45",42817],["19:30",42818]],"2026-12-01":[["11:00",42827],["14:00",42828],["16:45",42829],["19:30",42830]],"2026-12-02":[["11:00",42839],["14:00",42840],["16:45",42841],["19:30",42842]],"2026-12-03":[["11:00",42851],["14:00",42852],["16:45",42853],["19:30",42854]]}},
+ {id:"vp",mid:7138,title:"Victorian Psycho",tag:"Terror",genre:["Terror","Thriller"],min:102,age:"16",desc:"H V",hall:3,fmt:"2D",lang:"Inglês · legendado",
+  dir:"Zachary Wigon",cast:"Maika Monroe, Thomasin McKenzie, Ruth Wilson, Jason Isaacs",rel:"2026-11-13",yt:"Jt9NMFsRy40",
+  syn:"1858. Winifred Notty, uma jovem e excêntrica governanta, chega à remota mansão gótica Ensor House. Pouco depois, os criados começam a desaparecer — e os donos da casa suspeitam que algo não está bem com ela.",
+  s:{"2026-11-30":[["11:15",42819],["13:45",42820],["16:15",42821]],"2026-12-01":[["11:15",42831],["13:45",42832],["16:15",42833]],"2026-12-02":[["11:15",42843],["13:45",42844],["16:15",42845]],"2026-12-03":[["11:15",42855],["13:45",42856],["16:15",42857]]}},
+ {id:"rm",mid:7135,title:"Ramayana",sub:"Rise of a Legend",tag:"Bollywood · Épico",genre:["Acção","Fantasia"],min:196,age:"",desc:"",hall:3,fmt:"2D",lang:"Hindi · legendado em inglês",
+  dir:"Nitesh Tiwari",cast:"Ranbir Kapoor, Sai Pallavi, Yash, Sunny Deol, Ravi Dubey",rel:"2026-11-05",yt:"KxPTn9b9N2U",
+  syn:"Depois do casamento, um jovem príncipe e uma princesa são condenados ao exílio — o início de uma jornada lendária de amor, dever e destino, com desafios cada vez maiores.",
+  s:{"2026-11-30":[["18:45",42822]],"2026-12-01":[["18:45",42834]],"2026-12-02":[["18:45",42846]],"2026-12-03":[["18:45",42858]]}}
+];
+const SOON=[
+ {id:"cat",t:"The Cat in the Hat",g:"Animação",d:"2026-12-04",age:"PG",yt:"0EiGEsAOghU"},
+ {id:"vn",t:"Violent Night 2",g:"Comédia · Acção",d:"2026-12-04",age:"16",yt:"_UzWnoXRjBg"},
+ {id:"av",t:"Avengers: Doomsday",g:"Acção · Ficção científica",d:"2026-12-16",age:"",yt:"PD-xR9UUJuQ"},
+ {id:"dn",t:"Dune: Part Three",g:"Ficção científica",d:"2026-12-16",age:"13",yt:"xGlInwlnkvg"},
+ {id:"cb",t:"Children of Blood and Bone",g:"Fantasia · Aventura",d:"2027-01-15",age:"PG",yt:"8stOlBmeIRM"}
+];
+const ACCENT={fk:"#e0262a",hx:"#2f8fd6",vp:"#d1262c",rm:"#ff8a2a",cat:"#e0262a",vn:"#d8262f",av:"#7fd16a",dn:"#e08a3a",cb:"#c84bd6"};
+/* Disposição da sala segundo o sistema de reservas Nu Metro (frente → fundo) */
+const LAYOUT=[["K",17],["J",14],["H",14],["G",14],["F",14],["E",14],["D",14],["C",18],["B",18],["A",15],["AW",2]];
+const HALLS=4, DAY0=10, DAY1=24;
+const WD=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],WDL=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"],MO=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+
+/* ================================================================= ícones */
+const ICONS={
+ ticket:'<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v2.5M14 10.8v2.4M14 15.5V18"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',
+ arrowR:'<path d="M5 12h14M13 6l6 6-6 6"/>',arrowL:'<path d="M19 12H5M11 6l-6 6 6 6"/>',ext:'<path d="M7 17L17 7M9 7h8v8"/>',
+ play:'<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>',pause:'<path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="2.6"/>',
+ volOn:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+ volOff:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ chat:'<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4a2 2 0 0 0 0 4h4zM12 8s1.5-4 4-4a2 2 0 0 1 0 4h-4z"/>',
+ star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
+ users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0M16 5.2a3 3 0 0 1 0 5.6M21 19a5.5 5.5 0 0 0-4-5.3"/>',
+ sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+ instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/>',
+ facebook:'<path d="M14.5 21v-7h2.6l.4-3.2h-3V8.9c0-.9.3-1.5 1.6-1.5h1.6V4.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H8.9V14h2.6v7"/>',
+ film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4"/>'
+};
+const I=(n,c="")=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+function hydrateIcons(root=document){root.querySelectorAll("i[data-i]").forEach(e=>{e.outerHTML=I(e.dataset.i,e.className)})}
+hydrateIcons();
+document.querySelectorAll("[data-social]").forEach(a=>a.href=SOCIAL[a.dataset.social]);
+
+/* ================================================================= utils */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=id=>POSTERS[id].src;
+const mt=n=>n.toLocaleString("pt-PT")+" MT";
+const dur=m=>Math.floor(m/60)+"h"+String(m%60).padStart(2,"0");
+const ageLbl=f=>f.age?(f.age==="PG"?"PG":"M/"+f.age):"Sem classif.";
+const pad=n=>String(n).padStart(2,"0");
+const dt=(d,t)=>{const[y,mo,da]=d.split("-").map(Number),[h,m]=t.split(":").map(Number);return new Date(y,mo-1,da,h,m)};
+const dObj=d=>{const[y,mo,da]=d.split("-").map(Number);return new Date(y,mo-1,da)};
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fmtDay=d=>`${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}`;
+const bookURL=(f,ses)=>`https://numetro.co.za/select-a-seat/?movieId=${f.mid}&ses=${ses}&cin=${CIN}`;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2600)}
+function soonModal(what){$("#mT").textContent=what;$("#mP").innerHTML="Esta funcionalidade depende de dados e acordos da própria Nu Metro Maputo.<br><b style='color:var(--gold2)'>Disponível na versão final/oficial.</b>";$("#modal").classList.add("on");$("#mOk").focus()}
+$("#mOk").onclick=()=>$("#modal").classList.remove("on");$("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").classList.remove("on")};
+function inLabel(ms){const m=Math.round(ms/6e4);if(m<60)return`em ${m} min`;const h=Math.floor(m/60);if(h<24)return`em ${h}h${pad(m%60)}`;const d=Math.round(h/24);return`em ${d} dia${d>1?"s":""}`}
+const SESS=FILMS.flatMap(f=>Object.entries(f.s).flatMap(([date,a])=>a.map(([time,ses])=>{const at=dt(date,time);return{f,date,time,ses,at,end:new Date(at.getTime()+f.min*6e4)}}))).sort((a,b)=>a.at-b.at);
+const DATES=[...new Set(SESS.map(s=>s.date))];
+const nextOf=f=>SESS.find(s=>s.f===f&&s.at>new Date());
+const statusOf=s=>{const n=new Date();return n>=s.end?"past":n>=s.at?"run":"next"};
+
+/* ================================================================= brand */
+function brandHTML(){return LOGO?`<img src="${LOGO}" alt="Nu Metro"><span class="loc">Maputo<br>Gloria Mall</span>`:`<span class="wm">Nu <i>Metro</i></span><span class="loc">Maputo<br>Gloria Mall</span>`}
+$("#brand").innerHTML=brandHTML();$("#brand2").innerHTML=brandHTML();
+
+/* ================================================================= hero */
+let hi=0,hT,paused=false;
+function initHero(){
+  $("#bd").innerHTML=FILMS.map(f=>`<img src="${P(f.id)}" alt="">`).join("");
+  $("#pcard").insertAdjacentHTML("afterbegin",FILMS.map(f=>`<div class="face"><img src="${P(f.id)}" alt="Cartaz de ${f.title}"></div>`).join(""));
+  $("#thumbs").innerHTML=FILMS.map(f=>`<button aria-label="${f.title}"><img src="${P(f.id)}" alt=""><span class="bar"></span></button>`).join("");
+  $$("#thumbs button").forEach((b,i)=>b.onclick=()=>{setHero(i);loop()});
+  $("#hBuy").onclick=()=>{const s=nextOf(FILMS[hi]);s?startBooking(s):go("programacao")};
+  $("#hInfo").onclick=()=>openFilm(FILMS[hi].id);
+  const st=$("#stage"),pc=$("#pcard");
+  st.onmousemove=e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;pc.style.transform=`rotateY(${(x-.5)*18}deg) rotateX(${(.5-y)*14}deg)`;pc.style.setProperty("--gx",x*100+"%");pc.style.setProperty("--gy",y*100+"%")};
+  st.onmouseleave=()=>pc.style.transform="";
+  $("#hero").onmouseenter=()=>{paused=true;$("#thumbs").classList.add("paused")};
+  $("#hero").onmouseleave=()=>{paused=false;$("#thumbs").classList.remove("paused")};
+  setHero(0);loop();
+}
+function loop(){clearInterval(hT);hT=setInterval(()=>{if(!paused&&!document.hidden&&!heroSound&&!heroHold)setHero((hi+1)%FILMS.length)},HERO_MS)}
+document.documentElement.style.setProperty("--hero-ms",HERO_MS/1000+"s");
+function setHero(i){
+  hi=i;const f=FILMS[i],h=$("#hero"),ac=ACCENT[f.id];
+  document.documentElement.style.setProperty("--accent",ac);
+  $$("#bd img").forEach((x,j)=>x.classList.toggle("on",j===i));
+  $$("#pcard .face").forEach((x,j)=>x.classList.toggle("on",j===i));
+  $$("#thumbs button").forEach((b,j)=>{b.classList.remove("on");if(j===i){void b.offsetWidth;b.classList.add("on")}});
+  h.classList.remove("ready");heroVideo(f);
+  setTimeout(()=>{
+    $("#hTitle").innerHTML=`<span class="ln"><span>${f.title}</span></span>${f.sub?`<span class="ln"><span class="sub serif" style="color:${ac}">${f.sub}</span></span>`:""}`;
+    $("#hTag").textContent=f.tag;
+    $("#hChips").innerHTML=`<span class="pill age">${ageLbl(f)}${f.desc?" "+f.desc:""}</span><span class="pill">${f.genre.join(" · ")}</span><span class="pill">${dur(f.min)}</span><span class="pill">${f.fmt}</span><span class="pill">Sala ${f.hall}</span>`;
+    $("#hSyn").textContent=f.syn;
+    requestAnimationFrame(()=>h.classList.add("ready"));tickHero();
+  },180);
+}
+function tickHero(){
+  const s=nextOf(FILMS[hi]);
+  if(!s){$("#hNext").innerHTML=`<span class="dot"></span><div><small>Próxima sessão</small><b>Sem sessões publicadas</b></div>`;return}
+  const ms=s.at-new Date(),h=Math.floor(ms/36e5),m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;
+  $("#hNext").innerHTML=`<span class="dot"></span><div><small>Próxima sessão</small><b>${fmtDay(s.at)} · ${s.time} · Sala ${s.f.hall}</b></div><span class="cd">${h>=24?Math.floor(h/24)+"d "+pad(h%24):pad(h)}:${pad(m)}:${pad(sec)}</span>`;
+}
+function dust(){
+  const c=$("#dust"),x=c.getContext("2d");let D=[];
+  const rs=()=>{c.width=c.offsetWidth;c.height=c.offsetHeight;D=[...Array(80)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.6+.2,v:Math.random()*.3+.05,o:Math.random()*.5}))};
+  rs();addEventListener("resize",rs);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  (function f(){if(!document.hidden){x.clearRect(0,0,c.width,c.height);D.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y/40)*.2;if(p.y<0)p.y=c.height;x.fillStyle=`rgba(255,240,220,${p.o})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()})}requestAnimationFrame(f)})();
+}
+
+/* ================================================================= quick buy */
+function initQB(){
+  const F=$("#qF"),D=$("#qD"),T=$("#qT");
+  F.innerHTML=FILMS.map(f=>`<option value="${f.id}">${f.title}${f.sub?" — "+f.sub:""}</option>`).join("");
+  const fillD=()=>{const f=FILMS.find(x=>x.id===F.value),n=new Date();const ds=DATES.filter(d=>(f.s[d]||[]).some(([t])=>dt(d,t)>n));D.innerHTML=ds.length?ds.map(d=>`<option value="${d}">${dayLabel(d)}</option>`).join(""):"<option value=''>Sem sessões</option>";fillT()};
+  const fillT=()=>{const f=FILMS.find(x=>x.id===F.value),n=new Date();const ts=(f.s[D.value]||[]).filter(([t])=>dt(D.value,t)>n);T.innerHTML=ts.length?ts.map(([t,s])=>`<option value="${s}">${t} · Sala ${f.hall}</option>`).join(""):"<option value=''>—</option>";$("#qGo").classList.toggle("off",!ts.length)};
+  F.onchange=fillD;D.onchange=fillT;fillD();
+  $("#qGo").onclick=()=>{const s=SESS.find(x=>x.ses===+T.value);s&&startBooking(s)};
+}
+function dayLabel(d){const t=iso(new Date()),tm=iso(new Date(Date.now()+864e5)),o=dObj(d);return(d===t?"Hoje, ":d===tm?"Amanhã, ":WDL[o.getDay()]+", ")+o.getDate()+" "+MO[o.getMonth()]}
+
+/* ================================================================= live board */
+let lastBoard="";
+function renderBoard(){
+  const n=new Date();$("#clock").textContent=`${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`;
+  const list=SESS.filter(s=>s.end>n).slice(0,7);
+  const key=list.map(s=>s.ses+statusOf(s)).join();
+  if(!list.length){$("#board").innerHTML=`<div class="empty" style="border:0">A programação da próxima semana ainda não foi publicada.</div>`;return}
+  if(key!==lastBoard){
+    $("#board").innerHTML=list.map(s=>`<div class="brow" data-ses="${s.ses}">
+      <div class="t">${s.time}<small>${iso(s.at)===iso(n)?"Hoje":fmtDay(s.at)}</small></div>
+      <div class="im"><img src="${P(s.f.id)}" alt=""></div>
+      <div><h4>${s.f.title}</h4><div class="m">${ageLbl(s.f)} · ${dur(s.f.min)} · ${s.f.lang}</div></div>
+      <div class="h"><small>SALA</small>${s.f.hall}</div>
+      <div class="st flip" data-st></div>
+      <div><button class="btn btn-sm ${statusOf(s)==="run"?"btn-line off":"btn-red"}" data-b="${s.ses}" style="width:100%">${statusOf(s)==="run"?"A decorrer":"Comprar"}</button></div></div>`).join("");
+    $$("#board [data-b]").forEach(b=>b.onclick=()=>startBooking(SESS.find(x=>x.ses===+b.dataset.b)));
+    lastBoard=key;
+  }
+  list.forEach(s=>{const el=$(`#board [data-ses="${s.ses}"] [data-st]`);if(!el)return;const st=statusOf(s);
+    if(st==="run"){const p=(n-s.at)/(s.end-s.at)*100;el.className="st run";el.innerHTML=`${I("play","sm")} A decorrer · termina ${pad(s.end.getHours())}:${pad(s.end.getMinutes())}<div class="pb"><i style="width:${p}%"></i></div>`}
+    else{const ms=s.at-n;el.className="st"+(ms<36e5?" soon":"");el.innerHTML=ms<36e5?`${I("clock","sm")} Começa em ${Math.floor(ms/6e4)}:${pad(Math.floor(ms/1e3)%60)}`:`Começa ${inLabel(ms)}`}});
+}
+
+/* ================================================================= films */
+function renderFilms(){
+  $("#nF").textContent=pad(FILMS.length);const n=new Date();
+  $("#films").innerHTML=FILMS.map(f=>{const nx=nextOf(f),isNew=(n-dObj(f.rel))/864e5<10;
+    const day=nx?nx.date:null,todays=day?(f.s[day]||[]).filter(([t])=>dt(day,t)>n).map(([t])=>t):[];
+    return `<article class="film" data-id="${f.id}" tabindex="0" style="--fc:${ACCENT[f.id]}88">
+     <div class="poster"><img src="${P(f.id)}" alt="Cartaz de ${f.title}" loading="lazy">
+      <div class="badges">${isNew?'<span class="new">ESTREIA</span>':""}<span>${f.fmt}</span><span>SALA ${f.hall}</span><span class="r">${ageLbl(f)}</span></div>
+      <div class="over">${todays.length?`<small class="small">${dayLabel(day)}</small><div class="times">${todays.map(t=>`<span>${t}</span>`).join("")}</div>`:""}
+       <button class="btn btn-red btn-sm" data-buy="${f.id}">Comprar bilhete</button><button class="btn btn-line btn-sm" data-info="${f.id}">${I("play")} Trailer e detalhes</button></div>
+     </div>
+     <div class="info"><b>${f.title}${f.sub?" — "+f.sub:""}</b><span>${f.genre.join(" · ")} · ${dur(f.min)}</span></div>
+     <div class="nx">${nx?`Próxima: ${WD[nx.at.getDay()]} ${nx.time} · ${inLabel(nx.at-n)}`:"Sem sessões"}</div></article>`}).join("");
+  $$(".film").forEach(el=>{const p=el.querySelector(".poster");
+    el.onmousemove=e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;p.style.transform=`perspective(900px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateY(-8px)`;p.style.setProperty("--mx",x*100+"%");p.style.setProperty("--my",y*100+"%")};
+    el.onmouseleave=()=>p.style.transform="";el.onclick=()=>openFilm(el.dataset.id);el.onkeydown=e=>{if(e.key==="Enter")openFilm(el.dataset.id)}});
+  $$(".film").forEach(el=>attachPreview(el,el.dataset.id));
+  $$("#films [data-buy]").forEach(b=>b.onclick=e=>{e.stopPropagation();const s=nextOf(FILMS.find(f=>f.id===b.dataset.buy));s&&startBooking(s)});
+  $$("#films [data-info]").forEach(b=>b.onclick=e=>{e.stopPropagation();openFilm(b.dataset.info)});
+}
+
+/* ================================================================= schedule */
+let dayI=0,period="all",view="list";
+function initSched(){
+  const n=new Date();dayI=Math.max(0,DATES.findIndex(d=>SESS.some(s=>s.date===d&&s.end>n)));
+  $$("#period button").forEach(b=>b.onclick=()=>{period=b.dataset.p;$$("#period button").forEach(x=>x.classList.toggle("on",x===b));renderSched()});
+  $$("#view button").forEach(b=>b.onclick=()=>{view=b.dataset.v;$$("#view button").forEach(x=>x.classList.toggle("on",x===b));renderSched()});
+  renderDays();
+  const last=dObj(DATES[DATES.length-1]);$("#schedNote").textContent=`Programação disponível até ${fmtDay(last)}.`;
+}
+function renderDays(){
+  const t=iso(new Date()),tm=iso(new Date(Date.now()+864e5));
+  $("#days").innerHTML=DATES.map((d,i)=>{const o=dObj(d),c=SESS.filter(s=>s.date===d).length;return `<button role="tab" class="${i===dayI?"on":""}" aria-selected="${i===dayI}"><small>${d===t?"Hoje":d===tm?"Amanhã":WD[o.getDay()]}</small><b>${o.getDate()}</b><em>${MO[o.getMonth()]} · ${c} sessões</em></button>`}).join("");
+  $$("#days button").forEach((b,i)=>b.onclick=()=>{dayI=i;renderDays();renderSched()});renderSched();
+}
+const inP=t=>{const h=+t.split(":")[0];return period==="all"||(period==="m"&&h<13)||(period==="t"&&h>=13&&h<18)||(period==="n"&&h>=18)};
+function renderSched(){
+  const d=DATES[dayI],n=new Date(),day=SESS.filter(s=>s.date===d&&inP(s.time));
+  if(!day.length){$("#sched").innerHTML=`<div class="empty">Não há sessões neste período. Experimenta outro horário ou dia.</div>`;return}
+  if(view==="grid"){
+    const span=(DAY1-DAY0)*60,pos=t=>((t.getHours()*60+t.getMinutes())-DAY0*60)/span*100;
+    let h=`<div class="tl"><div class="tlin"><div class="tlh"><span></span><div class="hrs">${[...Array(DAY1-DAY0+1)].map((_,i)=>`<span style="left:${i/(DAY1-DAY0)*100}%">${pad(DAY0+i)}h</span>`).join("")}</div></div>`;
+    for(let k=1;k<=HALLS;k++){const ss=day.filter(s=>s.f.hall===k);
+      h+=`<div class="lane"><div class="nm">Sala ${k}<small>${ss.length} sessões</small></div><div class="track">${ss.length?ss.map(s=>`<button class="blk ${s.end<n?"past":""}" data-b="${s.ses}" style="left:${pos(s.at)}%;width:${Math.min(s.f.min/span*100,100-pos(s.at))}%;background-image:url(${P(s.f.id)})"><b>${s.f.title}</b><small>${s.time}–${pad(s.end.getHours())}:${pad(s.end.getMinutes())}</small></button>`).join(""):`<span class="none">Sem sessões publicadas</span>`}</div></div>`}
+    const np=pos(n);
+    if(d===iso(n)&&np>0&&np<100)h+=`<div class="nowline" data-t="${pad(n.getHours())}:${pad(n.getMinutes())}" style="left:calc(90px + (100% - 90px) * ${np/100})"></div>`;
+    $("#sched").innerHTML=h+"</div></div>";
+  } else {
+    $("#sched").innerHTML=`<div class="sched">`+FILMS.map(f=>({f,ss:day.filter(s=>s.f===f)})).filter(x=>x.ss.length).map(({f,ss})=>`
+    <div class="srow"><div class="th" data-info="${f.id}"><img src="${P(f.id)}" alt="${f.title}" loading="lazy"></div>
+     <div><h3>${f.title}${f.sub?` <span class="serif" style="font-weight:400;color:var(--muted)">${f.sub}</span>`:""}</h3>
+      <div class="m">${ageLbl(f)}${f.desc?" "+f.desc:""} · ${f.genre.join(", ")} · ${dur(f.min)} · ${f.lang}</div>
+      <div class="times">${ss.map(s=>{const st=statusOf(s),ms=s.at-n,soon=st==="next"&&ms<3*36e5,pg=st==="run"?(n-s.at)/(s.end-s.at)*100:0;
+        return `<button class="time ${st==="past"?"past":st==="run"?"run":soon?"soon":""}" data-b="${s.ses}"><b>${s.time}</b><small>${st==="past"?"terminou":st==="run"?"a decorrer":soon?inLabel(ms):"Sala "+f.hall+" · "+f.fmt}</small>${st==="run"?`<span class="pg" style="width:${pg}%"></span>`:""}</button>`}).join("")}</div></div>
+     <div class="hall"><small>SALA</small>${f.hall}</div></div>`).join("")+`</div>`;
+  }
+  $$("#sched [data-b]").forEach(b=>b.onclick=()=>startBooking(SESS.find(x=>x.ses===+b.dataset.b)));
+  $$("#sched [data-info]").forEach(b=>b.onclick=()=>openFilm(b.dataset.info));
+}
+
+/* ================================================================= drawer */
+const drawer=$("#drawer"),scrim=$("#scrim");let lastF,holdT;
+function openD(){lastF=document.activeElement;drawer.classList.add("on");scrim.classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>$("#dClose").focus(),350)}
+function closeD(){if(!heroHold&&!tVisible)heroV.play().catch(()=>{});drawer.classList.remove("on");scrim.classList.remove("on");document.body.style.overflow="";const tr=$("#dBody video");if(tr){tr.pause();tr.removeAttribute("src");tr.load()}clearInterval(holdT);$("#dTimer").hidden=true;lastF&&lastF.focus&&lastF.focus()}
+$("#dClose").onclick=closeD;scrim.onclick=closeD;
+addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#modal").classList.contains("on"))$("#modal").classList.remove("on");else if(drawer.classList.contains("on"))closeD()}});
+function head(img,title,sub){$("#dMini").innerHTML=img?`<img src="${img}" alt="">`:"";$("#dTitle").textContent=title;$("#dSub").textContent=sub}
+
+function openFilm(id){
+  const f=FILMS.find(x=>x.id===id),n=new Date();clearInterval(holdT);$("#dTimer").hidden=true;
+  head(P(f.id),f.title+(f.sub?" — "+f.sub:""),`${f.genre.join(" · ")} · ${dur(f.min)} · ${ageLbl(f)}`);$("#steps").innerHTML="";
+  const byDay=DATES.map(d=>({d,ss:SESS.filter(s=>s.f===f&&s.date===d&&s.at>n)})).filter(x=>x.ss.length);
+  $("#dBody").innerHTML=`<div class="fd">
+   <div><div class="poster"><img src="${P(f.id)}" alt="Cartaz de ${f.title}"></div></div>
+   <div><span class="eyebrow">${f.tag}</span><h2>${f.title}${f.sub?`<br><span class="serif" style="font-size:.5em;color:${ACCENT[f.id]}">${f.sub}</span>`:""}</h2>
+    <div class="hchips"><span class="pill age">${ageLbl(f)}${f.desc?" "+f.desc:""}</span><span class="pill">${dur(f.min)}</span><span class="pill">${f.fmt}</span><span class="pill">Sala ${f.hall}</span><span class="pill">${f.lang}</span></div>
+    <p style="color:#d6d3cc;margin-top:18px;font-size:16px">${f.syn}</p>
+    <dl><dt>Realização</dt><dd>${f.dir}</dd><dt>Elenco</dt><dd>${f.cast}</dd><dt>Estreia</dt><dd>${dObj(f.rel).getDate()} ${MO[dObj(f.rel).getMonth()]} 2026</dd></dl>
+    <div class="trailer" id="tr"><video id="dV" src="${TR(f.id)}" poster="${P(f.id)}" controls playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video></div>
+    <h4 class="blk-t">Próximas sessões</h4>
+    ${byDay.length?byDay.map(x=>`<div style="margin-bottom:16px"><div class="small" style="margin-bottom:8px">${dayLabel(x.d)}</div><div class="times">${x.ss.map(s=>`<button class="time" data-b="${s.ses}"><b>${s.time}</b><small>Sala ${f.hall}</small></button>`).join("")}</div></div>`).join(""):'<p class="small">Sem sessões futuras publicadas.</p>'}
+   </div></div>`;
+  const dv=$("#dV");setTimeout(()=>{if(!drawer.classList.contains("on"))return;dv.play().catch(()=>{dv.muted=true;dv.play().catch(()=>{})})},650);
+  heroV.pause();mainV.pause();
+  $$("#dBody [data-b]").forEach(b=>b.onclick=()=>startBooking(SESS.find(x=>x.ses===+b.dataset.b)));
+  const nx=nextOf(f);
+  $("#dFoot").innerHTML=`<div class="tot">Próxima sessão<b>${nx?`${fmtDay(nx.at)} · ${nx.time}`:"—"}</b></div><div class="acts"><button class="btn btn-red ${nx?"":"off"}" id="fdB">Escolher lugar ${I("arrowR")}</button></div>`;
+  if(nx)$("#fdB").onclick=()=>startBooking(nx);
+  openD();$("#dBody").scrollTop=0;
+}
+
+/* ================================================================= booking */
+let B=null;const STEPS=["Lugares","Bilhetes","Pagamento","Bilhete"];
+function startBooking(s){
+  if(!s)return;
+  B={s,f:s.f,seats:[],want:2,types:{ad:0,cr:0,es:0,se:0},pay:"mpesa",step:0,name:""};
+  head(P(s.f.id),s.f.title+(s.f.sub?" — "+s.f.sub:""),`${WDL[s.at.getDay()]}, ${s.at.getDate()} ${MO[s.at.getMonth()]} · ${s.time} · Sala ${s.f.hall} · ${s.f.fmt}`);
+  // temporizador de reserva (15 min), como no sistema real
+  clearInterval(holdT);B.until=Date.now()+15*6e4;$("#dTimer").hidden=false;
+  const tk=()=>{const ms=B.until-Date.now();if(ms<=0){clearInterval(holdT);toast("O tempo de reserva expirou. Escolhe novamente.");startBooking(s);return}$("#dTimer").innerHTML=`${I("clock","sm")} ${pad(Math.floor(ms/6e4))}:${pad(Math.floor(ms/1e3)%60)}`};tk();holdT=setInterval(tk,1000);
+  render();openD();
+}
+const nT=()=>Object.values(B.types).reduce((a,b)=>a+b,0);
+const unit=k=>PRICES.find(p=>p.k===k).p;
+function totals(){const t=Object.entries(B.types).reduce((a,[k,n])=>a+n*(unit(k)||0),0);return{t,all:t}}
+const sortSeats=a=>{const o=LAYOUT.map(r=>r[0]);return a.slice().sort((x,y)=>{const rx=x.match(/^[A-Z]+/)[0],ry=y.match(/^[A-Z]+/)[0];return o.indexOf(rx)-o.indexOf(ry)||parseInt(x.slice(rx.length))-parseInt(y.slice(ry.length))})};
+function render(){
+  $("#steps").innerHTML=STEPS.map((x,i)=>`<span class="${i===B.step?"on":i<B.step?"done":""}">${i<B.step?I("check","sm")+" ":""}${i+1}. ${x}</span>`).join("");
+  [stepSeats,stepTypes,stepPay,stepDone][B.step]();$("#dBody").scrollTop=0;
+}
+function foot(label,ok,next){
+  const n=B.seats.length,T=totals();
+  $("#dFoot").innerHTML=`<div class="tot">${n?`${n} lugar${n>1?"es":""} · ${sortSeats(B.seats).join(", ")}`:"Escolhe os teus lugares"}<b>${T.all?mt(T.all):"—"}</b></div>
+   <div class="acts">${B.step>0&&B.step<3?`<button class="btn btn-line" id="bk">${I("arrowL")} Voltar</button>`:""}<button class="btn btn-red ${ok?"":"off"}" id="nx">${label}</button></div>`;
+  if($("#bk"))$("#bk").onclick=()=>{B.step--;render()};$("#nx").onclick=next;
+}
+function syncTypes(){let d=B.seats.length-nT();if(d>0)B.types.ad+=d;for(const k of["cr","es","se","ad"])while(d<0&&B.types[k]>0){B.types[k]--;d++}}
+function stepSeats(){
+  let h=`<div class="hallbar"><span class="pill">Sala ${B.f.hall}</span><span class="pill">${LAYOUT.reduce((a,r)=>a+r[1],0)} lugares</span><span class="pill">${B.f.fmt}</span><span class="pill age">${ageLbl(B.f)}</span></div>
+  <div class="picker"><span class="small">Quantas pessoas?</span><div class="q"><button id="qm" aria-label="Menos">−</button><span id="qv">${B.want}</span><button id="qp" aria-label="Mais">+</button></div><button class="btn btn-gold btn-sm" id="best">${I("sparkle")} Melhores lugares</button><button class="btn btn-line btn-sm" id="clr">Limpar</button></div>
+  <div class="screenwrap"><div class="screen">ECRÃ</div></div><div class="hallscroll"><div class="seats">`;
+  LAYOUT.forEach(([L,n])=>{if(L==="AW")h+=`<div class="row gapr"></div>`;h+=`<div class="row"><span class="lbl">${L}</span>`;
+    for(let i=1;i<=n;i++){const id=L+i,wc=L==="AW",on=B.seats.includes(id);h+=`<button class="seat ${wc?"wc":""} ${on?"sel":""}" data-id="${id}" title="${wc?"Lugar para cadeira de rodas "+i:"Fila "+L+" · Lugar "+i}" aria-label="${wc?"Cadeira de rodas "+i:"Fila "+L+", lugar "+i}" aria-pressed="${on}">${wc?"":i}</button>`}
+    h+=`<span class="lbl">${L}</span></div>`});
+  h+=`</div><div class="exit">FUNDO DA SALA · ENTRADA</div></div>
+  <div class="legend"><span><i style="background:var(--card2)"></i>Disponível</span><span><i style="background:var(--red);border-color:var(--red)"></i>A tua escolha</span><span><i style="background:#123a6b;border-color:#2b6cc4"></i>Cadeira de rodas</span></div>
+  <div class="note"><span>Disposição real da sala (fila K junto ao ecrã). <b>Ocupação em tempo real dos lugares: disponível na versão oficial</b>, ligada ao sistema de bilheteira.</span></div>`;
+  $("#dBody").innerHTML=h;
+  $$("#dBody .seat").forEach(b=>b.onclick=()=>{const id=b.dataset.id;
+    if(B.seats.includes(id))B.seats=B.seats.filter(x=>x!==id);else{if(B.seats.length>=10)return toast("Máximo de 10 lugares por compra");B.seats.push(id)}
+    b.classList.toggle("sel");b.setAttribute("aria-pressed",B.seats.includes(id));b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");syncTypes();footSeats()});
+  $("#qm").onclick=()=>{B.want=Math.max(1,B.want-1);$("#qv").textContent=B.want};
+  $("#qp").onclick=()=>{B.want=Math.min(10,B.want+1);$("#qv").textContent=B.want};
+  $("#best").onclick=()=>{B.seats=best(B.want);syncTypes();stepSeats();toast(`${B.want} lugares no centro da sala`)};
+  $("#clr").onclick=()=>{B.seats=[];syncTypes();stepSeats()};
+  footSeats();
+}
+const footSeats=()=>foot(`Continuar ${I("arrowR")}`,B.seats.length>0,()=>{B.step=1;render()});
+function best(n){for(const L of["E","F","D","G","H","C","J","B","A","K"]){const len=LAYOUT.find(r=>r[0]===L)[1];if(n>len)continue;const st=Math.floor((len-n)/2)+1;return[...Array(n)].map((_,i)=>L+(st+i))}return[]}
+function stepTypes(){
+  const n=B.seats.length;
+  $("#dBody").innerHTML=`<h4 class="blk-t" style="margin-top:0">Distribui ${n} bilhete${n>1?"s":""}</h4>
+  ${PRICES.map(p=>`<div class="qty ${p.p==null?"dis":""}"><div class="l"><b>${p.n}</b><small>${p.d}</small></div>
+   <div class="q">${p.p==null?`<i class="pill soon" style="font-style:normal">Versão oficial</i>`:`<span class="pr">${mt(p.p)}</span><button data-k="${p.k}" data-d="-1" aria-label="Menos">−</button><span>${B.types[p.k]}</span><button data-k="${p.k}" data-d="1" aria-label="Mais">+</button>`}</div></div>`).join("")}
+  <div class="note"><span>Nesta proposta, todos os bilhetes usam o preço de referência de adulto. <b>Tarifas reduzidas e descontos: disponíveis na versão oficial.</b></span></div>
+  ${B.f.age==="16"?`<div class="note"><span>Este filme é para maiores de 16 anos. Pode ser pedida identificação à entrada.</span></div>`:""}`;
+  $$("#dBody [data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,d=+b.dataset.d;if(d<0&&!B.types[k])return;if(d>0&&nT()>=n)return toast("Já distribuíste todos os lugares");B.types[k]+=d;stepTypes()});
+  foot(`Ir para pagamento ${I("arrowR")}`,nT()===n,()=>{B.step=2;render()});
+}
+const METHODS=[
+ {k:"mpesa",n:"M-Pesa",d:"Vodacom · confirmação no telemóvel",bg:"#e60000",fg:"#fff",lg:"M-PESA"},
+ {k:"emola",n:"e-Mola",d:"Movitel · confirmação no telemóvel",bg:"#ff7a00",fg:"#fff",lg:"e-Mola"},
+ {k:"mkesh",n:"mKesh",d:"Tmcel · confirmação no telemóvel",bg:"#ffcc00",fg:"#000",lg:"mKesh"},
+ {k:"card",n:"Cartão",d:"Visa · Mastercard · 3-D Secure",bg:"#1a1f71",fg:"#fff",lg:"VISA"},
+ {k:"nm",n:"Sistema Nu Metro actual",d:"Funciona hoje · abre a reserva oficial desta sessão",bg:"#000",fg:"#f48423",lg:`<img src="${LOGO_ICON}" alt="" style="height:24px">`}
+];
+function stepPay(){
+  const T=totals(),m=METHODS.find(x=>x.k===B.pay),seats=sortSeats(B.seats);
+  $("#dBody").innerHTML=`<div class="paygrid"><div>
+   <h4 class="blk-t" style="margin-top:0">Método de pagamento</h4>
+   <div class="methods">${METHODS.map(x=>`<button class="method ${x.k===B.pay?"on":""}" data-p="${x.k}"><span class="lg" style="background:${x.bg};color:${x.fg}">${x.lg}</span><span><b>${x.n}</b><small>${x.d}</small></span><span class="rad"></span></button>`).join("")}</div>
+   <div class="gw">${B.pay==="nm"
+     ?`<h6>Concluir no sistema oficial</h6><p class="small">Abre a página de reserva da Nu Metro para esta sessão. Marca os lugares <b style="color:var(--fg)">${seats.join(", ")}</b> (copiamos a lista para ti) e paga lá. Tens 15 minutos.</p>`
+     :`<h6>${m.n}</h6><p class="small" style="margin-bottom:14px">${B.pay==="card"?"Os dados do cartão são pedidos numa página segura do banco (3-D Secure), nunca neste site.":"Recebes no telemóvel um pedido para confirmar com o teu PIN."}</p>
+       <div class="field"><label for="nm">Nome para o bilhete</label><input id="nm" placeholder="Nome e apelido" value="${B.name}" autocomplete="name"></div>
+       <div class="note" style="margin-top:4px"><span><b>Ligação ao ${m.n}: disponível na versão oficial</b> (precisa do contrato de pagamentos da Nu Metro Maputo). Aqui podes simular a compra até ao fim.</span></div>`}</div>
+  </div><div>
+   <h4 class="blk-t" style="margin-top:0">Resumo</h4>
+   <div class="box">
+    <div class="ln"><b>${B.f.title}</b><span>${B.f.fmt}</span></div>
+    <div class="ln small"><span>${fmtDay(B.s.at)} · ${B.s.time} · Sala ${B.f.hall}</span></div>
+    <div class="ln"><span>Lugares</span><span>${seats.join(", ")}</span></div>
+    ${Object.entries(B.types).filter(x=>x[1]).map(([k,n])=>`<div class="ln"><span>${n}× ${PRICES.find(p=>p.k===k).n}</span><span>${mt(n*unit(k))}</span></div>`).join("")}
+    <div class="ln small"><span>Taxa de reserva online</span><span class="small">versão oficial</span></div>
+    <div class="ln t"><span>Total (referência)</span><span>${mt(T.all)}</span></div>
+   </div>
+   <p class="small" style="margin-top:12px;display:flex;gap:8px;align-items:center">${I("lock","sm")} Este site nunca pede o PIN nem os dados do cartão.</p>
+  </div></div>`;
+  $$("#dBody [data-p]").forEach(b=>b.onclick=()=>{if($("#nm"))B.name=$("#nm").value;B.pay=b.dataset.p;stepPay()});
+  foot(B.pay==="nm"?`Abrir sistema Nu Metro ${I("ext")}`:`Simular pagamento · ${mt(T.all)}`,true,pay);
+  if(B.pay==="nm"){const nx=$("#nx"),a=document.createElement("a");a.className=nx.className;a.id="nx";a.innerHTML=nx.innerHTML;a.href=bookURL(B.f,B.s.ses);a.target="_blank";a.rel="noopener";
+    a.onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(sortSeats(B.seats).join(", ")).catch(()=>{})}catch(e){}toast("A abrir a reserva oficial Nu Metro…")};nx.replaceWith(a)}
+}
+function pay(){
+  if(B.pay==="nm"){try{navigator.clipboard&&navigator.clipboard.writeText(sortSeats(B.seats).join(", "))}catch(e){}window.open(bookURL(B.f,B.s.ses),"_blank","noopener");toast("A abrir a reserva oficial Nu Metro…");return}
+  const nm=$("#nm").value.trim();if(nm.length<2){$("#nm").focus();return toast("Indica o nome para o bilhete")}
+  B.name=nm;clearInterval(holdT);$("#dTimer").hidden=true;
+  const m=METHODS.find(x=>x.k===B.pay);
+  $("#dBody").innerHTML=`<div class="processing"><div class="spinner"></div><div><h3 class="disp" style="font-size:34px">${B.pay==="card"?"A validar com o banco…":"A aguardar confirmação…"}</h3><p class="small">${B.pay==="card"?"Simulação de 3-D Secure":"Simulação do pedido "+m.n+" no telemóvel"}</p></div></div>`;
+  $("#dFoot").innerHTML=`<div class="tot">A processar<b>${mt(totals().all)}</b></div>`;
+  setTimeout(()=>{
+    const code="NM-"+(Date.now()%1e8).toString(36).toUpperCase().padStart(6,"0");
+    const t={code,ses:B.s.ses,fid:B.f.id,date:B.s.date,time:B.s.time,hall:B.f.hall,fmt:B.f.fmt,seats:sortSeats(B.seats),name:B.name,total:totals().all,pay:m.n,demo:true};
+    const all=store.get("nm_tix",[]);all.push(t);store.set("nm_tix",all);
+    B.ticket=t;B.step=3;render();updTix();confetti();
+  },2200);
+}
+function ticketHTML(t){
+  const f=FILMS.find(x=>x.id===t.fid),d=dObj(t.date);
+  return `<div class="ticket"><div class="top"><img src="${P(f.id)}" alt=""><h4><small><img src="${LOGO}" alt="Nu Metro" style="height:14px;display:inline-block;vertical-align:-2px;margin-right:6px">MAPUTO</small>${f.title}</h4></div>
+   <div class="bdy"><div class="wm"><span>DEMONSTRAÇÃO · NÃO VÁLIDO</span></div>
+    <div class="g"><div><small>Data</small><b>${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}</b></div><div><small>Hora</small><b>${t.time}</b></div><div><small>Sala</small><b>${t.hall} · ${t.fmt}</b></div>
+     <div style="grid-column:span 2"><small>Lugares</small><b>${t.seats.join(", ")}</b></div><div><small>Total</small><b>${mt(t.total)}</b></div></div>
+    <div class="cut"></div>
+    <div class="qr"><canvas width="29" height="29" data-code="${t.code}"></canvas><div><div class="code">${t.code}</div><div style="font-size:12px;color:#0009;margin-top:4px">${t.name} · ${t.pay}</div><div style="font-size:11px;color:#f48423;margin-top:6px;font-weight:800">Bilhete de exemplo. A emissão real está disponível na versão oficial.</div></div></div>
+   </div></div>`;
+}
+function drawQR(){$$("canvas[data-code]").forEach(c=>{const x=c.getContext("2d");let s=[...c.dataset.code].reduce((a,ch)=>Math.imul(a^ch.charCodeAt(0),16777619),2166136261)>>>0;const r=()=>(s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5>>>0)/4294967296;
+  x.fillStyle="#f5f2ec";x.fillRect(0,0,29,29);x.fillStyle="#111";for(let i=0;i<29;i++)for(let j=0;j<29;j++)if(r()<.5)x.fillRect(i,j,1,1);
+  [[0,0],[22,0],[0,22]].forEach(([a,b])=>{x.fillStyle="#111";x.fillRect(a,b,7,7);x.fillStyle="#f5f2ec";x.fillRect(a+1,b+1,5,5);x.fillStyle="#111";x.fillRect(a+2,b+2,3,3)})})}
+function stepDone(){
+  const t=B.ticket,f=B.f,txt=`${f.title} — ${WDL[B.s.at.getDay()]} ${B.s.at.getDate()} ${MO[B.s.at.getMonth()]}, ${t.time}, Sala ${t.hall}, Nu Metro Maputo (Gloria Mall). Lugares: ${t.seats.join(", ")}`;
+  $("#dBody").innerHTML=`<div class="donegrid"><div>${ticketHTML(t)}</div><div>
+   <span class="eyebrow">Compra simulada com sucesso</span><h2 class="disp" style="font-size:60px;margin:14px 0">Bom filme,<br><span class="serif" style="color:var(--gold2)">${t.name.split(" ")[0]}!</span></h2>
+   <p class="small" style="font-size:14px">O bilhete ficou guardado em “Os meus bilhetes” neste dispositivo.</p>
+   <div class="note"><span><b>Envio por e-mail e SMS e bilhete com QR válido: disponíveis na versão oficial.</b></span></div>
+   <div style="display:grid;gap:10px;margin-top:20px">
+    <a class="btn btn-line" target="_blank" rel="noopener" href="${gcal(f,B.s,txt)}">${I("cal")} Adicionar ao Google Calendar</a>
+    <a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Bora ao cinema? "+txt)}">${I("chat")} Partilhar no WhatsApp</a>
+    <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=-25.9553,32.6074">${I("pin")} Como chegar ao Gloria Mall</a>
+   </div></div></div>`;
+  drawQR();
+  $("#dFoot").innerHTML=`<div class="tot">Pagamento (simulação)<b>${mt(t.total)}</b></div><div class="acts"><button class="btn btn-red" id="nx">Concluir</button></div>`;$("#nx").onclick=closeD;
+}
+function gcal(f,s,txt){const e=new Date(s.at.getTime()+(f.min+15)*6e4),u=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(f.title+" · Nu Metro Maputo")+"&dates="+u(s.at)+"/"+u(e)+"&details="+encodeURIComponent(txt)+"&location="+encodeURIComponent("Nu Metro, Gloria Mall, Av. da Marginal, Maputo")}
+function updTix(){const n=store.get("nm_tix",[]).length;$("#tixN").hidden=!n;$("#tixN").textContent=n}
+$("#myTix").onclick=()=>{
+  const all=store.get("nm_tix",[]).slice().reverse();clearInterval(holdT);$("#dTimer").hidden=true;
+  head("","Os meus bilhetes",`${all.length} compra(s) neste dispositivo`);$("#steps").innerHTML="";
+  $("#dBody").innerHTML=all.length?`<div class="mytix">${all.map((t,i)=>{const d=dObj(t.date);return `<div class="it"><img src="${P(t.fid)}" alt=""><div><b>${FILMS.find(f=>f.id===t.fid).title}</b><div class="small">${fmtDay(d)} · ${t.time} · Sala ${t.hall} · ${t.seats.join(", ")}</div></div><button class="btn btn-line btn-sm" data-i="${i}">Ver bilhete</button></div>`}).join("")}</div><div id="tv" style="margin-top:30px;max-width:460px"></div>`
+   :`<div class="empty">${I("ticket","lg")}<br><br>Ainda não tens bilhetes neste dispositivo.</div>`;
+  $$("#dBody [data-i]").forEach(b=>b.onclick=()=>{$("#tv").innerHTML=ticketHTML(all[b.dataset.i]);drawQR();$("#tv").scrollIntoView({behavior:"smooth"})});
+  $("#dFoot").innerHTML=`<div class="tot">&nbsp;</div><div class="acts">${all.length?'<button class="btn btn-line" id="clrT">Apagar histórico</button>':""}<a class="btn btn-red" href="#programacao" id="gp">Comprar bilhetes</a></div>`;
+  $("#gp").onclick=closeD;if($("#clrT"))$("#clrT").onclick=()=>{store.set("nm_tix",[]);updTix();$("#myTix").click()};
+  openD();
+};
+
+/* ================================================================= soon */
+function renderSoon(){
+  const rem=store.get("nm_rem",[]);
+  $("#soon").innerHTML=SOON.map(s=>{const o=dObj(s.d);return `<div class="sc"><div class="art"><img src="${P(s.id)}" alt="Cartaz de ${s.t}" loading="lazy"><div class="date"><b>${o.getDate()}</b><small>${MO[o.getMonth()].toUpperCase()} ${String(o.getFullYear()).slice(2)}</small></div></div>
+   <div class="in"><h4>${s.t}</h4><div class="meta">${s.g}${s.age?" · "+(s.age==="PG"?"PG":"M/"+s.age):""}</div><div class="cdown" data-d="${s.d}"></div>
+   <div style="display:grid;grid-template-columns:auto 1fr;gap:8px"><button class="btn btn-line btn-sm" data-tr="${s.id}" aria-label="Ver trailer de ${s.t}">${I("play")} Trailer</button><button class="btn ${rem.includes(s.id)?"btn-red":"btn-line"} btn-sm" data-r="${s.id}">${rem.includes(s.id)?I("check")+" Activo":I("bell")+" Lembrar-me"}</button></div></div></div>`}).join("");
+  $$("#soon .sc").forEach((el,i)=>attachPreview(el,SOON[i].id));
+  $$("#soon [data-tr]").forEach(b=>b.onclick=()=>jumpTrailer(b.dataset.tr));
+  $$("#soon [data-r]").forEach(b=>b.onclick=()=>{let r=store.get("nm_rem",[]);const k=b.dataset.r,on=!r.includes(k);r=on?[...r,k]:r.filter(x=>x!==k);store.set("nm_rem",r);if(typeof renderTList==="function")renderTList();
+    if(on){const s=SOON.find(x=>x.id===k);toast(`Lembrete activado para ${s.t}`);try{Notification&&Notification.permission==="default"&&Notification.requestPermission()}catch(e){}}else toast("Lembrete removido");renderSoon()});
+  tickSoon();
+}
+function tickSoon(){$$(".cdown").forEach(c=>{const ms=Math.max(0,dObj(c.dataset.d)-new Date());c.innerHTML=[[Math.floor(ms/864e5),"DIAS"],[Math.floor(ms/36e5)%24,"HRS"],[Math.floor(ms/6e4)%60,"MIN"],[Math.floor(ms/1e3)%60,"SEG"]].map(([n,l])=>`<span>${pad(n)}<small>${l}</small></span>`).join("")})}
+$("#sPrev").onclick=()=>$("#soon").scrollBy({left:-310,behavior:"smooth"});
+$("#sNext").onclick=()=>$("#soon").scrollBy({left:310,behavior:"smooth"});
+
+/* ================================================================= trailers (vídeo próprio) */
+const TR=id=>`assets/trailers/${id}.mp4`, PV=id=>`assets/previews/${id}.mp4`;
+const heroV=$("#heroV"),mainV=$("#mainV");
+let heroSound=false,heroHold=false,tI=0,tVisible=false,tStarted=false;
+const heroP={pauseVideo:()=>heroV.pause(),playVideo:()=>{if(!heroHold)heroV.play().catch(()=>{})}};
+let mainP=null;
+const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function heroVideo(f){
+  const box=$("#hvid");box.classList.remove("on");if(reduced)return;
+  setTimeout(()=>{heroV.src=TR(f.id);heroV.poster=P(f.id);heroV.muted=!heroSound;heroV.load()},box.classList.contains("on")?400:0);
+}
+heroV.addEventListener("loadedmetadata",()=>{try{heroV.currentTime=Math.min(6,heroV.duration/10)}catch(e){};if(!heroHold&&!(tVisible&&tStarted))heroV.play().catch(()=>{heroV.muted=true;heroV.play().catch(()=>{})})});
+heroV.addEventListener("playing",()=>$("#hvid").classList.add("on"));
+heroV.addEventListener("ended",()=>{if(heroSound||heroHold){heroV.currentTime=6;heroV.play().catch(()=>{})}else setHero((hi+1)%FILMS.length)});
+$("#hSound").onclick=()=>{heroSound=!heroSound;const b=$("#hSound");b.classList.toggle("on",heroSound);b.setAttribute("aria-pressed",heroSound);b.innerHTML=I(heroSound?"volOn":"volOff")+'<span class="lbl">Som</span>';
+  heroV.muted=!heroSound;if(heroSound){heroV.volume=.8;heroV.play().catch(()=>{});mainV.pause()}toast(heroSound?"Som activado":"Som desactivado")};
+$("#hPause").onclick=()=>{heroHold=!heroHold;const b=$("#hPause");b.classList.toggle("on",heroHold);b.innerHTML=I(heroHold?"play":"pause");b.setAttribute("aria-label",heroHold?"Continuar":"Pausar");
+  $("#thumbs").classList.toggle("paused",heroHold);heroHold?heroV.pause():heroV.play().catch(()=>{})};
+
+const TRAILERS=[...FILMS.map(f=>({id:f.id,t:f.title+(f.sub?" — "+f.sub:""),now:true,f})),...SOON.map(s=>({id:s.id,t:s.t,now:false,s}))];
+function renderTList(){
+  $("#tlist").innerHTML=TRAILERS.map((x,i)=>{const o=x.now?null:dObj(x.s.d);return `<button class="titem ${i===tI?"on":""}" data-t="${i}"><img src="${P(x.id)}" alt=""><span><b>${x.t}</b><small>${x.now?`Em cartaz · Sala ${x.f.hall} · ${dur(x.f.min)}`:`Estreia ${o.getDate()} ${MO[o.getMonth()]} ${o.getFullYear()}`}</small></span><span><span class="tag ${x.now?"now":""}">${x.now?"Em cartaz":"Brevemente"}</span><span class="eq"><i></i><i></i><i></i></span></span></button>`}).join("");
+  $$("#tlist [data-t]").forEach(b=>b.onclick=()=>playT(+b.dataset.t,true));
+  const x=TRAILERS[tI],nx=x.now?nextOf(x.f):null;
+  $("#tTitle").textContent=x.t;
+  $("#tMeta").textContent=x.now?`${ageLbl(x.f)} · ${x.f.genre.join(" · ")} · ${nx?"Próxima sessão "+fmtDay(nx.at)+" às "+nx.time:"Sem sessões"}`:`${x.s.g} · Estreia prevista ${dObj(x.s.d).getDate()} ${MO[dObj(x.s.d).getMonth()]}`;
+  const rem=store.get("nm_rem",[]);
+  $("#tActs").innerHTML=`<button class="btn btn-line btn-sm" id="tPrev" aria-label="Anterior">${I("arrowL")}</button><button class="btn btn-line btn-sm" id="tNext" aria-label="Seguinte">${I("arrowR")}</button>`+
+    (x.now?`<button class="btn btn-red btn-sm" id="tBuy" ${nx?"":"disabled"}>Comprar bilhete ${I("arrowR")}</button>`:`<button class="btn ${rem.includes(x.id)?"btn-red":"btn-line"} btn-sm" id="tRem">${rem.includes(x.id)?I("check")+" Lembrete activo":I("bell")+" Lembrar-me"}</button>`);
+  $("#tPrev").onclick=()=>playT((tI-1+TRAILERS.length)%TRAILERS.length,true);$("#tNext").onclick=()=>playT((tI+1)%TRAILERS.length,true);
+  if($("#tBuy"))$("#tBuy").onclick=()=>{mainV.pause();startBooking(nx)};
+  if($("#tRem"))$("#tRem").onclick=()=>{let r=store.get("nm_rem",[]);r=r.includes(x.id)?r.filter(k=>k!==x.id):[...r,x.id];store.set("nm_rem",r);toast(r.includes(x.id)?`Lembrete activado para ${x.t}`:"Lembrete removido");renderTList();renderSoon()};
+}
+function loadMain(i){mainV.src=TR(TRAILERS[i].id);mainV.poster=P(TRAILERS[i].id);mainV.load()}
+function startMain(){
+  if(tStarted)return;tStarted=true;mainP={pauseVideo:()=>mainV.pause(),playVideo:()=>mainV.play().catch(()=>{})};
+  mainV.muted=true;loadMain(tI);mainV.play().catch(()=>{});
+}
+mainV.addEventListener("playing",()=>{$("#tcover").classList.add("off");if(!mainV.muted)heroV.pause()});
+mainV.addEventListener("ended",()=>playT((tI+1)%TRAILERS.length));
+mainV.addEventListener("error",()=>setTimeout(()=>playT((tI+1)%TRAILERS.length),1500));
+mainV.addEventListener("timeupdate",()=>{const el=$("#tlist .titem.on");el&&el.style.setProperty("--tp",(mainV.duration?mainV.currentTime/mainV.duration*100:0)+"%")});
+function playT(i,user){
+  tI=i;renderTList();
+  const el=$(`#tlist [data-t="${i}"]`);el&&el.parentElement.scrollTo({top:el.offsetTop-el.parentElement.offsetTop-8,left:el.offsetLeft-el.parentElement.offsetLeft-8,behavior:"smooth"});
+  if(!tStarted)startMain();else loadMain(i);
+  if(user)mainV.muted=false;
+  mainV.play().catch(()=>{mainV.muted=true;mainV.play().catch(()=>{})});
+}
+$("#tcover").onclick=()=>{if(!tStarted)startMain();mainV.muted=false;mainV.play().catch(()=>{});$("#tcover").classList.add("off")};
+new IntersectionObserver(es=>es.forEach(e=>{tVisible=e.isIntersecting;if(tVisible){startMain();mainV.play().catch(()=>{});heroV.pause()}else{mainV.pause();if(!heroHold)heroV.play().catch(()=>{})}}),{threshold:.35}).observe($("#trailers"));
+function jumpTrailer(id){const i=TRAILERS.findIndex(x=>x.id===id);go("trailers");setTimeout(()=>playT(i,true),500)}
+
+/* pré-visualização ao passar o rato nos cartazes (desktop) */
+const canHover=matchMedia("(hover:hover) and (pointer:fine)").matches;
+function attachPreview(card,id){
+  if(!canHover||reduced)return;let tm;const p=card.querySelector(".poster,.art");if(!p)return;
+  card.addEventListener("mouseenter",()=>{tm=setTimeout(()=>{if(p.querySelector(".pv"))return;const d=document.createElement("div");d.className="pv";
+    d.innerHTML=`<video src="${PV(id)}" muted loop playsinline autoplay preload="auto"></video>`;
+    p.insertBefore(d,p.querySelector(".badges")||null);
+    if(!p.querySelector(".pvtag"))p.insertAdjacentHTML("beforeend",`<span class="pvtag">${I("film","sm")} TRAILER</span>`);
+    const v=d.querySelector("video");v.addEventListener("playing",()=>d.classList.add("on"));v.play().catch(()=>{})},350)});
+  card.addEventListener("mouseleave",()=>{clearTimeout(tm);const d=p.querySelector(".pv");if(d){d.classList.remove("on");setTimeout(()=>d.remove(),600)}});
+}
+
+/* ================================================================= misc */
+function openNow(){const h=new Date().getHours(),o=h>=10&&h<21,el=$("#openNow");el.innerHTML=`<i></i>${o?"Aberto agora · fecha às 21:00":"Fechado agora · abre às 10:00"}`;el.style.cssText=`color:${o?"var(--green)":"var(--red2)"};background:${o?"#3ee08f1a":"#f484231a"}`}
+function ticker(){const it=[...FILMS.map(f=>f.title),"Gloria Mall · Av. da Marginal","4 salas digitais","Escolhe o teu lugar online","Paga com M-Pesa, e-Mola ou cartão",...SOON.slice(0,3).map(s=>"Brevemente: "+s.t)];$("#ticker").innerHTML=it.concat(it).map(t=>`<span>${t}</span>`).join("")}
+function confetti(){const c=$("#confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const Pz=[...Array(160)].map(()=>({x:innerWidth*.6,y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:Math.random()*-13-4,s:Math.random()*8+4,c:["#f48423","#d8b878","#f5f2ec"][Math.floor(Math.random()*3)],r:Math.random()*6}));
+  let k=0;(function l(){x.clearRect(0,0,c.width,c.height);Pz.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++k<170)requestAnimationFrame(l);else x.clearRect(0,0,c.width,c.height)})()}
+const go=id=>document.getElementById(id).scrollIntoView({behavior:"smooth"});
+function countUp(el){const to=+el.dataset.count,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");if(e.target.classList.contains("stagger"))[...e.target.children].forEach((c,i)=>c.style.transitionDelay=i*90+"ms");e.target.querySelectorAll("[data-count]").forEach(countUp);io.unobserve(e.target)}}),{threshold:.12});
+$$(".reveal,.stagger").forEach(el=>io.observe(el));
+// header: esconder ao descer, mostrar ao subir + barra de progresso + secção activa
+let lastY=0;addEventListener("scroll",()=>{const y=scrollY,h=$("#hdr");h.classList.toggle("solid",y>40);h.classList.toggle("hide",y>500&&y>lastY&&!$("#links").classList.contains("open"));lastY=y;
+  $("#prog").style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+"%"},{passive:true});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$("#links a").forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+["agora","cartaz","trailers","programacao","precos","brevemente","visitar"].forEach(id=>so.observe(document.getElementById(id)));
+$("#burger").onclick=()=>{const o=$("#links").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+$$("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
+$$("[data-soon]").forEach(b=>b.onclick=()=>soonModal(b.dataset.soon));
+$("#news").onsubmit=e=>{e.preventDefault();e.target.reset();soonModal("Newsletter")};
+
+/* ================================================================= arranque + automação */
+initHero();dust();initQB();renderFilms();initSched();renderSoon();renderTList();ticker();openNow();updTix();renderBoard();
+addEventListener("load",()=>setTimeout(()=>$("#intro").classList.add("done"),500));setTimeout(()=>$("#intro").classList.add("done"),2500);
+setInterval(()=>{if(document.hidden)return;tickHero();tickSoon();renderBoard()},1000);
+setInterval(()=>{if(document.hidden)return;renderSched();renderFilms();openNow()},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderSched();renderFilms();renderBoard()}});
+</script>
+</body>
+</html>
