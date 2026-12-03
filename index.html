@@ -850,32 +850,44 @@ const PRICES=[            // null = tarifa a definir na versão oficial
 ];
 const SOCIAL={ig:"https://www.instagram.com/numetromaputo/",fb:"https://www.facebook.com/numetromaputo/"}; // ← confirmar o @ do Instagram
 const HERO_MS=20000; // tempo de cada filme no destaque (ms)
-const FILMS=[
- {id:"fk",mid:7123,title:"Focker-in-Law",tag:"Estreia · Comédia",genre:["Comédia"],min:106,age:"13",desc:"L V",hall:1,fmt:"2D",lang:"Inglês · legendado",
-  dir:"John Hamburg",cast:"Robert De Niro, Ben Stiller, Ariana Grande, Owen Wilson, Blythe Danner",rel:"2026-11-27",yt:"QiK8gJyfb-A",
+/* Sessões: "AAAA-MM-DD": [["HH:MM", idDaSessão, sala], ...]  — fonte: content.numetro.co.za/schedule.php?cineplex_id=35
+   Filmes sem sessões futuras saem do site automaticamente. Actualizado a 3 Dez 2026 (programação até 10 Dez). */
+const ALL_FILMS=[
+ {id:"vn",mid:7114,title:"Violent Night 2",tag:"Estreia · Acção",genre:["Comédia","Acção"],min:111,age:"16",desc:"L V",fmt:"2D",lang:"Inglês · legendado",
+  dir:"Tommy Wirkola",cast:"David Harbour, Kristen Bell, Jared Harris, Joe Pantoliano",rel:"2026-12-04",
+  syn:"O Pai Natal perde a magia e vai parar à lista dos mal-comportados. Para recuperar o espírito do Natal, tem de enfrentar um gangster implacável que aterroriza uma pequena cidade.",
+  s:{"2026-12-04":[["11:15",42859,1],["14:00",42860,1],["16:45",42868,1],["19:30",42869,1]],"2026-12-05":[["11:15",42870,1],["14:00",42871,1],["16:45",42872,1],["19:30",42873,1]],"2026-12-06":[["11:15",42881,1],["14:00",42882,1],["16:45",42883,1],["19:30",42884,1]],"2026-12-07":[["11:15",42892,1],["14:00",42893,1],["16:45",42894,1],["19:30",42895,1]],"2026-12-08":[["11:15",42903,1],["14:00",42904,1],["16:45",42905,1],["19:30",42906,1]],"2026-12-09":[["11:15",42914,1],["14:00",42915,1],["16:45",42916,1],["19:30",42917,1]],"2026-12-10":[["11:15",42925,1],["14:00",42926,1],["16:45",42927,1],["19:30",42928,1]]}},
+ {id:"mt",mid:7181,title:"Maatrubhumi",tag:"Estreia · Bollywood",genre:["Acção","Drama"],min:null,age:"",desc:"",fmt:"2D",lang:"Hindi · legendado em inglês",
+  dir:"Apoorva Lakhia",cast:"Salman Khan, Chitrangada Singh, Anoop Bikram Shahi, Prashant Tamang",rel:"2026-12-04",
+  syn:"O coronel Santosh Babu (Salman Khan) lidera o 16.º Regimento de Bihar para fazer cumprir um acordo de retirada numa perigosa fronteira dos Himalaias. Quando a diplomacia falha, uma patrulha de rotina transforma-se numa luta pela honra. Inspirado no confronto de Galwan, em 2020.",
+  s:{"2026-12-04":[["12:30",42865,2],["15:45",42866,2],["19:00",42867,2]],"2026-12-05":[["12:30",42874,2],["15:45",42875,2],["19:00",42876,2]],"2026-12-06":[["12:30",42885,2],["15:45",42886,2],["19:00",42887,2]],"2026-12-07":[["12:30",42896,2],["15:45",42897,2],["19:00",42898,2]],"2026-12-08":[["12:30",42907,2],["15:45",42908,2],["19:00",42909,2]],"2026-12-09":[["12:30",42918,2],["15:45",42919,2],["19:00",42920,2]],"2026-12-10":[["12:30",42929,2],["15:45",42930,2],["19:00",42931,2]]}},
+ {id:"fk",mid:7123,title:"Focker-in-Law",tag:"Comédia",genre:["Comédia"],min:106,age:"13",desc:"L V",fmt:"2D",lang:"Inglês · legendado",
+  dir:"John Hamburg",cast:"Robert De Niro, Ben Stiller, Ariana Grande, Owen Wilson, Blythe Danner",rel:"2026-11-27",
   syn:"Henry, o filho de Greg Focker, traz a namorada — uma negociadora de reféns do FBI — para conhecer a família. Greg fica nervoso quando Henry anuncia que a quer pedir em casamento.",
-  s:{"2026-11-29":[["20:00",42802]],"2026-11-30":[["11:30",42811],["14:30",42812],["17:15",42813],["20:00",42814]],"2026-12-01":[["11:30",42823],["14:30",42824],["17:15",42825],["20:00",42826]],"2026-12-02":[["11:30",42835],["14:30",42836],["17:15",42837],["20:00",42838]],"2026-12-03":[["11:30",42847],["14:30",42848],["17:15",42849],["20:00",42850]]}},
- {id:"hx",mid:7149,title:"Hexed",tag:"Estreia · Família",genre:["Animação","Fantasia"],min:109,age:"PG",desc:"",hall:2,fmt:"2D",lang:"Inglês · legendado",
-  dir:"Fawn Veerasunthorn, Jason Hand",cast:"Hailee Steinfeld, Rashida Jones, Jodie Foster, Walton Goggins, Tracey Ullman, Stephen Fry",rel:"2026-11-27",yt:"Up5LQP3vy4I",
+  s:{"2026-12-03":[["11:30",42847,1],["14:30",42848,1],["17:15",42849,1],["20:00",42850,1]],"2026-12-04":[["17:00",42863,3],["19:45",42864,3]],"2026-12-05":[["17:00",42879,3],["19:45",42880,3]],"2026-12-06":[["17:00",42890,3],["19:45",42891,3]],"2026-12-07":[["17:00",42901,3],["19:45",42902,3]],"2026-12-08":[["17:00",42912,3],["19:45",42913,3]],"2026-12-09":[["17:00",42923,3],["19:45",42924,3]],"2026-12-10":[["17:00",42934,3],["19:45",42935,3]]}},
+ {id:"hx",mid:7149,title:"Hexed",tag:"Família",genre:["Animação","Fantasia"],min:109,age:"PG",desc:"",fmt:"2D",lang:"Inglês · legendado",
+  dir:"Fawn Veerasunthorn, Jason Hand",cast:"Hailee Steinfeld, Rashida Jones, Jodie Foster, Walton Goggins, Tracey Ullman, Stephen Fry",rel:"2026-11-27",
   syn:"Uma adolescente pouco convencional descobre poderes mágicos secretos que a levam a Hexe, um vasto reino de bruxas. Com a mãe, vai desvendar mistérios de família que podem mudar o mundo das bruxas para sempre.",
-  s:{"2026-11-29":[["19:30",42806]],"2026-11-30":[["11:00",42815],["14:00",42816],["16:45",42817],["19:30",42818]],"2026-12-01":[["11:00",42827],["14:00",42828],["16:45",42829],["19:30",42830]],"2026-12-02":[["11:00",42839],["14:00",42840],["16:45",42841],["19:30",42842]],"2026-12-03":[["11:00",42851],["14:00",42852],["16:45",42853],["19:30",42854]]}},
- {id:"vp",mid:7138,title:"Victorian Psycho",tag:"Terror",genre:["Terror","Thriller"],min:102,age:"16",desc:"H V",hall:3,fmt:"2D",lang:"Inglês · legendado",
-  dir:"Zachary Wigon",cast:"Maika Monroe, Thomasin McKenzie, Ruth Wilson, Jason Isaacs",rel:"2026-11-13",yt:"Jt9NMFsRy40",
+  s:{"2026-12-03":[["11:00",42851,2],["14:00",42852,2],["16:45",42853,2],["19:30",42854,2]],"2026-12-04":[["11:30",42861,3],["14:15",42862,3]],"2026-12-05":[["11:30",42877,3],["14:15",42878,3]],"2026-12-06":[["11:30",42888,3],["14:15",42889,3]],"2026-12-07":[["11:30",42899,3],["14:15",42900,3]],"2026-12-08":[["11:30",42910,3],["14:15",42911,3]],"2026-12-09":[["11:30",42921,3],["14:15",42922,3]],"2026-12-10":[["11:30",42932,3],["14:15",42933,3]]}},
+ {id:"vp",mid:7138,title:"Victorian Psycho",tag:"Terror · Últimas sessões",genre:["Terror","Thriller"],min:102,age:"16",desc:"H PPS V",fmt:"2D",lang:"Inglês · legendado",
+  dir:"Zachary Wigon",cast:"Maika Monroe, Thomasin McKenzie, Ruth Wilson, Jason Isaacs",rel:"2026-11-13",
   syn:"1858. Winifred Notty, uma jovem e excêntrica governanta, chega à remota mansão gótica Ensor House. Pouco depois, os criados começam a desaparecer — e os donos da casa suspeitam que algo não está bem com ela.",
-  s:{"2026-11-30":[["11:15",42819],["13:45",42820],["16:15",42821]],"2026-12-01":[["11:15",42831],["13:45",42832],["16:15",42833]],"2026-12-02":[["11:15",42843],["13:45",42844],["16:15",42845]],"2026-12-03":[["11:15",42855],["13:45",42856],["16:15",42857]]}},
- {id:"rm",mid:7135,title:"Ramayana",sub:"Rise of a Legend",tag:"Bollywood · Épico",genre:["Acção","Fantasia"],min:196,age:"",desc:"",hall:3,fmt:"2D",lang:"Hindi · legendado em inglês",
-  dir:"Nitesh Tiwari",cast:"Ranbir Kapoor, Sai Pallavi, Yash, Sunny Deol, Ravi Dubey",rel:"2026-11-05",yt:"KxPTn9b9N2U",
+  s:{"2026-12-03":[["11:15",42855,3],["13:45",42856,3],["16:15",42857,3]]}},
+ {id:"rm",mid:7135,title:"Ramayana",sub:"Rise of a Legend",tag:"Bollywood · Última sessão",genre:["Acção","Fantasia"],min:196,age:"",desc:"",fmt:"2D",lang:"Hindi · legendado em inglês",
+  dir:"Nitesh Tiwari",cast:"Ranbir Kapoor, Sai Pallavi, Yash, Sunny Deol, Ravi Dubey",rel:"2026-11-05",
   syn:"Depois do casamento, um jovem príncipe e uma princesa são condenados ao exílio — o início de uma jornada lendária de amor, dever e destino, com desafios cada vez maiores.",
-  s:{"2026-11-30":[["18:45",42822]],"2026-12-01":[["18:45",42834]],"2026-12-02":[["18:45",42846]],"2026-12-03":[["18:45",42858]]}}
+  s:{"2026-12-03":[["18:45",42858,3]]}}
 ];
-const SOON=[
- {id:"cat",t:"The Cat in the Hat",g:"Animação",d:"2026-12-04",age:"PG",yt:"0EiGEsAOghU"},
- {id:"vn",t:"Violent Night 2",g:"Comédia · Acção",d:"2026-12-04",age:"16",yt:"_UzWnoXRjBg"},
- {id:"av",t:"Avengers: Doomsday",g:"Acção · Ficção científica",d:"2026-12-16",age:"",yt:"PD-xR9UUJuQ"},
- {id:"dn",t:"Dune: Part Three",g:"Ficção científica",d:"2026-12-16",age:"13",yt:"xGlInwlnkvg"},
- {id:"cb",t:"Children of Blood and Bone",g:"Fantasia · Aventura",d:"2027-01-15",age:"PG",yt:"8stOlBmeIRM"}
+const SOON=[ // tbc: estreia internacional já passou mas ainda sem sessões em Maputo
+ {id:"cat",t:"The Cat in the Hat",g:"Animação · Fantasia",d:"2026-12-04",age:"PG",tbc:true},
+ {id:"av",t:"Avengers: Doomsday",g:"Acção · Aventura · Ficção científica",d:"2026-12-16",age:""},
+ {id:"dn",t:"Dune: Part Three",g:"Ficção científica · Aventura",d:"2026-12-16",age:"13"},
+ {id:"jm",t:"Jumanji: Open World",g:"Acção · Aventura",d:"2026-12-25",age:""},
+ {id:"ab",t:"The Angry Birds Movie 3",g:"Animação",d:"2026-12-25",age:"PG"},
+ {id:"cb",t:"Children of Blood and Bone",g:"Fantasia · Aventura",d:"2027-01-15",age:"PG"}
 ];
-const ACCENT={fk:"#e0262a",hx:"#2f8fd6",vp:"#d1262c",rm:"#ff8a2a",cat:"#e0262a",vn:"#d8262f",av:"#7fd16a",dn:"#e08a3a",cb:"#c84bd6"};
+const HAS_TR=new Set(["fk","hx","vp","rm","cat","av","dn","vn","cb"]); // trailers em assets/trailers/
+const ACCENT={mt:"#d99a2b",jm:"#3fae4a",ab:"#e8402b",fk:"#e0262a",hx:"#2f8fd6",vp:"#d1262c",rm:"#ff8a2a",cat:"#e0262a",vn:"#d8262f",av:"#7fd16a",dn:"#e08a3a",cb:"#c84bd6"};
 /* Disposição da sala segundo o sistema de reservas Nu Metro (frente → fundo) */
 const LAYOUT=[["K",17],["J",14],["H",14],["G",14],["F",14],["E",14],["D",14],["C",18],["B",18],["A",15],["AW",2]];
 const HALLS=4, DAY0=10, DAY1=24;
@@ -911,9 +923,22 @@ document.querySelectorAll("[data-social]").forEach(a=>a.href=SOCIAL[a.dataset.so
 
 /* ================================================================= utils */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const P=id=>POSTERS[id].src;
+const P=id=>(POSTERS[id]&&POSTERS[id].src)||fallbackPoster(id);
+const _fp={};
+function fallbackPoster(id){
+  if(_fp[id])return _fp[id];
+  const x=ALL_FILMS.find(f=>f.id===id)||SOON.find(s=>s.id===id)||{t:id},title=(x.title||x.t),g=x.genre?x.genre.join(" · "):(x.g||""),c=ACCENT[id]||"#f48423";
+  const words=title.toUpperCase().split(" "),lines=[];let cur="";words.forEach(w=>{if((cur+" "+w).trim().length>11&&cur){lines.push(cur);cur=w}else cur=(cur+" "+w).trim()});lines.push(cur);
+  const fs=Math.round(Math.min(104,500/(Math.max(...lines.map(l=>l.length))*.74))),esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900"><defs><linearGradient id="g" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="#140d08"/><stop offset="1" stop-color="#000"/></linearGradient><radialGradient id="r" cx=".75" cy=".2" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="600" height="900" fill="url(#g)"/><rect width="600" height="900" fill="url(#r)"/>`+
+   [...Array(9)].map((_,k)=>`<path transform="translate(${70+((k*137)%470)} ${90+((k*211)%380)}) scale(${.5+(k%3)*.35})" d="M0-22 6-7 22-7 9 3 14 19 0 9-14 19-9 3-22-7-6-7z" fill="#fff" opacity="${.05+(k%4)*.03}"/>`).join("")+
+   `<g font-family="Arial Black,Helvetica Neue,Arial,sans-serif" font-weight="900" fill="#fff">${lines.map((l,k)=>`<text x="44" y="${600-(lines.length-1-k)*fs*.95}" font-size="${fs}" letter-spacing="-2">${esc(l)}</text>`).join("")}</g>`+
+   `<text x="46" y="660" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffffaa" letter-spacing="3">${esc(g.toUpperCase())}</text><rect x="44" y="700" width="60" height="5" fill="#f48423"/>`+
+   `<text x="44" y="850" font-family="Helvetica Neue,Arial,sans-serif" font-size="18" font-weight="800" fill="#f48423" letter-spacing="5">★ NU METRO MAPUTO</text></svg>`;
+  return _fp[id]="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
 const mt=n=>n.toLocaleString("pt-PT")+" MT";
-const dur=m=>Math.floor(m/60)+"h"+String(m%60).padStart(2,"0");
+const dur=m=>m?Math.floor(m/60)+"h"+String(m%60).padStart(2,"0"):"Duração a confirmar";
 const ageLbl=f=>f.age?(f.age==="PG"?"PG":"M/"+f.age):"Sem classif.";
 const pad=n=>String(n).padStart(2,"0");
 const dt=(d,t)=>{const[y,mo,da]=d.split("-").map(Number),[h,m]=t.split(":").map(Number);return new Date(y,mo-1,da,h,m)};
@@ -926,8 +951,11 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clea
 function soonModal(what){$("#mT").textContent=what;$("#mP").innerHTML="Esta funcionalidade depende de dados e acordos da própria Nu Metro Maputo.<br><b style='color:var(--gold2)'>Disponível na versão final/oficial.</b>";$("#modal").classList.add("on");$("#mOk").focus()}
 $("#mOk").onclick=()=>$("#modal").classList.remove("on");$("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").classList.remove("on")};
 function inLabel(ms){const m=Math.round(ms/6e4);if(m<60)return`em ${m} min`;const h=Math.floor(m/60);if(h<24)return`em ${h}h${pad(m%60)}`;const d=Math.round(h/24);return`em ${d} dia${d>1?"s":""}`}
-const SESS=FILMS.flatMap(f=>Object.entries(f.s).flatMap(([date,a])=>a.map(([time,ses])=>{const at=dt(date,time);return{f,date,time,ses,at,end:new Date(at.getTime()+f.min*6e4)}}))).sort((a,b)=>a.at-b.at);
-const DATES=[...new Set(SESS.map(s=>s.date))];
+const _now0=new Date();
+const FILMS=ALL_FILMS.filter(f=>Object.entries(f.s).some(([d,arr])=>arr.some(([tm])=>new Date(dt(d,tm).getTime()+(f.min||150)*6e4)>_now0)));
+const SESS=FILMS.flatMap(f=>Object.entries(f.s).flatMap(([date,a])=>a.map(([time,ses,hall])=>{const at=dt(date,time);return{f,date,time,ses,hall,at,end:new Date(at.getTime()+(f.min||150)*6e4)}}))).sort((a,b)=>a.at-b.at);
+FILMS.forEach(f=>Object.defineProperty(f,"hall",{get(){const n=SESS.find(s=>s.f===f&&s.end>new Date())||SESS.filter(s=>s.f===f).pop();return n?n.hall:"—"}}));
+const DATES=[...new Set(SESS.map(s=>s.date))].filter(d=>d>=iso(new Date()));
 const nextOf=f=>SESS.find(s=>s.f===f&&s.at>new Date());
 const statusOf=s=>{const n=new Date();return n>=s.end?"past":n>=s.at?"run":"next"};
 
@@ -972,7 +1000,7 @@ function tickHero(){
   const s=nextOf(FILMS[hi]);
   if(!s){$("#hNext").innerHTML=`<span class="dot"></span><div><small>Próxima sessão</small><b>Sem sessões publicadas</b></div>`;return}
   const ms=s.at-new Date(),h=Math.floor(ms/36e5),m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;
-  $("#hNext").innerHTML=`<span class="dot"></span><div><small>Próxima sessão</small><b>${fmtDay(s.at)} · ${s.time} · Sala ${s.f.hall}</b></div><span class="cd">${h>=24?Math.floor(h/24)+"d "+pad(h%24):pad(h)}:${pad(m)}:${pad(sec)}</span>`;
+  $("#hNext").innerHTML=`<span class="dot"></span><div><small>Próxima sessão</small><b>${fmtDay(s.at)} · ${s.time} · Sala ${s.hall}</b></div><span class="cd">${h>=24?Math.floor(h/24)+"d "+pad(h%24):pad(h)}:${pad(m)}:${pad(sec)}</span>`;
 }
 function dust(){
   const c=$("#dust"),x=c.getContext("2d");let D=[];
@@ -987,7 +1015,7 @@ function initQB(){
   const F=$("#qF"),D=$("#qD"),T=$("#qT");
   F.innerHTML=FILMS.map(f=>`<option value="${f.id}">${f.title}${f.sub?" — "+f.sub:""}</option>`).join("");
   const fillD=()=>{const f=FILMS.find(x=>x.id===F.value),n=new Date();const ds=DATES.filter(d=>(f.s[d]||[]).some(([t])=>dt(d,t)>n));D.innerHTML=ds.length?ds.map(d=>`<option value="${d}">${dayLabel(d)}</option>`).join(""):"<option value=''>Sem sessões</option>";fillT()};
-  const fillT=()=>{const f=FILMS.find(x=>x.id===F.value),n=new Date();const ts=(f.s[D.value]||[]).filter(([t])=>dt(D.value,t)>n);T.innerHTML=ts.length?ts.map(([t,s])=>`<option value="${s}">${t} · Sala ${f.hall}</option>`).join(""):"<option value=''>—</option>";$("#qGo").classList.toggle("off",!ts.length)};
+  const fillT=()=>{const f=FILMS.find(x=>x.id===F.value),n=new Date();const ts=(f.s[D.value]||[]).filter(([t])=>dt(D.value,t)>n);T.innerHTML=ts.length?ts.map(([t,s,h])=>`<option value="${s}">${t} · Sala ${h}</option>`).join(""):"<option value=''>—</option>";$("#qGo").classList.toggle("off",!ts.length)};
   F.onchange=fillD;D.onchange=fillT;fillD();
   $("#qGo").onclick=()=>{const s=SESS.find(x=>x.ses===+T.value);s&&startBooking(s)};
 }
@@ -1005,7 +1033,7 @@ function renderBoard(){
       <div class="t">${s.time}<small>${iso(s.at)===iso(n)?"Hoje":fmtDay(s.at)}</small></div>
       <div class="im"><img src="${P(s.f.id)}" alt=""></div>
       <div><h4>${s.f.title}</h4><div class="m">${ageLbl(s.f)} · ${dur(s.f.min)} · ${s.f.lang}</div></div>
-      <div class="h"><small>SALA</small>${s.f.hall}</div>
+      <div class="h"><small>SALA</small>${s.hall}</div>
       <div class="st flip" data-st></div>
       <div><button class="btn btn-sm ${statusOf(s)==="run"?"btn-line off":"btn-red"}" data-b="${s.ses}" style="width:100%">${statusOf(s)==="run"?"A decorrer":"Comprar"}</button></div></div>`).join("");
     $$("#board [data-b]").forEach(b=>b.onclick=()=>startBooking(SESS.find(x=>x.ses===+b.dataset.b)));
@@ -1058,8 +1086,8 @@ function renderSched(){
   if(view==="grid"){
     const span=(DAY1-DAY0)*60,pos=t=>((t.getHours()*60+t.getMinutes())-DAY0*60)/span*100;
     let h=`<div class="tl"><div class="tlin"><div class="tlh"><span></span><div class="hrs">${[...Array(DAY1-DAY0+1)].map((_,i)=>`<span style="left:${i/(DAY1-DAY0)*100}%">${pad(DAY0+i)}h</span>`).join("")}</div></div>`;
-    for(let k=1;k<=HALLS;k++){const ss=day.filter(s=>s.f.hall===k);
-      h+=`<div class="lane"><div class="nm">Sala ${k}<small>${ss.length} sessões</small></div><div class="track">${ss.length?ss.map(s=>`<button class="blk ${s.end<n?"past":""}" data-b="${s.ses}" style="left:${pos(s.at)}%;width:${Math.min(s.f.min/span*100,100-pos(s.at))}%;background-image:url(${P(s.f.id)})"><b>${s.f.title}</b><small>${s.time}–${pad(s.end.getHours())}:${pad(s.end.getMinutes())}</small></button>`).join(""):`<span class="none">Sem sessões publicadas</span>`}</div></div>`}
+    for(let k=1;k<=HALLS;k++){const ss=day.filter(s=>s.hall===k);
+      h+=`<div class="lane"><div class="nm">Sala ${k}<small>${ss.length} sessões</small></div><div class="track">${ss.length?ss.map(s=>`<button class="blk ${s.end<n?"past":""}" data-b="${s.ses}" style="left:${pos(s.at)}%;width:${Math.min((s.f.min||150)/span*100,100-pos(s.at))}%;background-image:url(${P(s.f.id)})"><b>${s.f.title}</b><small>${s.time}–${pad(s.end.getHours())}:${pad(s.end.getMinutes())}</small></button>`).join(""):`<span class="none">Sem sessões publicadas</span>`}</div></div>`}
     const np=pos(n);
     if(d===iso(n)&&np>0&&np<100)h+=`<div class="nowline" data-t="${pad(n.getHours())}:${pad(n.getMinutes())}" style="left:calc(90px + (100% - 90px) * ${np/100})"></div>`;
     $("#sched").innerHTML=h+"</div></div>";
@@ -1069,8 +1097,8 @@ function renderSched(){
      <div><h3>${f.title}${f.sub?` <span class="serif" style="font-weight:400;color:var(--muted)">${f.sub}</span>`:""}</h3>
       <div class="m">${ageLbl(f)}${f.desc?" "+f.desc:""} · ${f.genre.join(", ")} · ${dur(f.min)} · ${f.lang}</div>
       <div class="times">${ss.map(s=>{const st=statusOf(s),ms=s.at-n,soon=st==="next"&&ms<3*36e5,pg=st==="run"?(n-s.at)/(s.end-s.at)*100:0;
-        return `<button class="time ${st==="past"?"past":st==="run"?"run":soon?"soon":""}" data-b="${s.ses}"><b>${s.time}</b><small>${st==="past"?"terminou":st==="run"?"a decorrer":soon?inLabel(ms):"Sala "+f.hall+" · "+f.fmt}</small>${st==="run"?`<span class="pg" style="width:${pg}%"></span>`:""}</button>`}).join("")}</div></div>
-     <div class="hall"><small>SALA</small>${f.hall}</div></div>`).join("")+`</div>`;
+        return `<button class="time ${st==="past"?"past":st==="run"?"run":soon?"soon":""}" data-b="${s.ses}"><b>${s.time}</b><small>${st==="past"?"terminou":st==="run"?"a decorrer":soon?inLabel(ms):"Sala "+s.hall+" · "+f.fmt}</small>${st==="run"?`<span class="pg" style="width:${pg}%"></span>`:""}</button>`}).join("")}</div></div>
+     <div class="hall"><small>SALA</small>${ss[0].hall}</div></div>`).join("")+`</div>`;
   }
   $$("#sched [data-b]").forEach(b=>b.onclick=()=>startBooking(SESS.find(x=>x.ses===+b.dataset.b)));
   $$("#sched [data-info]").forEach(b=>b.onclick=()=>openFilm(b.dataset.info));
@@ -1096,7 +1124,7 @@ function openFilm(id){
     <dl><dt>Realização</dt><dd>${f.dir}</dd><dt>Elenco</dt><dd>${f.cast}</dd><dt>Estreia</dt><dd>${dObj(f.rel).getDate()} ${MO[dObj(f.rel).getMonth()]} 2026</dd></dl>
     <div class="trailer" id="tr"><video id="dV" src="${TR(f.id)}" poster="${P(f.id)}" controls playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video></div>
     <h4 class="blk-t">Próximas sessões</h4>
-    ${byDay.length?byDay.map(x=>`<div style="margin-bottom:16px"><div class="small" style="margin-bottom:8px">${dayLabel(x.d)}</div><div class="times">${x.ss.map(s=>`<button class="time" data-b="${s.ses}"><b>${s.time}</b><small>Sala ${f.hall}</small></button>`).join("")}</div></div>`).join(""):'<p class="small">Sem sessões futuras publicadas.</p>'}
+    ${byDay.length?byDay.map(x=>`<div style="margin-bottom:16px"><div class="small" style="margin-bottom:8px">${dayLabel(x.d)}</div><div class="times">${x.ss.map(s=>`<button class="time" data-b="${s.ses}"><b>${s.time}</b><small>Sala ${s.hall}</small></button>`).join("")}</div></div>`).join(""):'<p class="small">Sem sessões futuras publicadas.</p>'}
    </div></div>`;
   const dv=$("#dV");setTimeout(()=>{if(!drawer.classList.contains("on"))return;dv.play().catch(()=>{dv.muted=true;dv.play().catch(()=>{})})},650);
   heroV.pause();mainV.pause();
@@ -1112,7 +1140,7 @@ let B=null;const STEPS=["Lugares","Bilhetes","Pagamento","Bilhete"];
 function startBooking(s){
   if(!s)return;
   B={s,f:s.f,seats:[],want:2,types:{ad:0,cr:0,es:0,se:0},pay:"mpesa",step:0,name:""};
-  head(P(s.f.id),s.f.title+(s.f.sub?" — "+s.f.sub:""),`${WDL[s.at.getDay()]}, ${s.at.getDate()} ${MO[s.at.getMonth()]} · ${s.time} · Sala ${s.f.hall} · ${s.f.fmt}`);
+  head(P(s.f.id),s.f.title+(s.f.sub?" — "+s.f.sub:""),`${WDL[s.at.getDay()]}, ${s.at.getDate()} ${MO[s.at.getMonth()]} · ${s.time} · Sala ${s.hall} · ${s.f.fmt}`);
   // temporizador de reserva (15 min), como no sistema real
   clearInterval(holdT);B.until=Date.now()+15*6e4;$("#dTimer").hidden=false;
   const tk=()=>{const ms=B.until-Date.now();if(ms<=0){clearInterval(holdT);toast("O tempo de reserva expirou. Escolhe novamente.");startBooking(s);return}$("#dTimer").innerHTML=`${I("clock","sm")} ${pad(Math.floor(ms/6e4))}:${pad(Math.floor(ms/1e3)%60)}`};tk();holdT=setInterval(tk,1000);
@@ -1134,7 +1162,7 @@ function foot(label,ok,next){
 }
 function syncTypes(){let d=B.seats.length-nT();if(d>0)B.types.ad+=d;for(const k of["cr","es","se","ad"])while(d<0&&B.types[k]>0){B.types[k]--;d++}}
 function stepSeats(){
-  let h=`<div class="hallbar"><span class="pill">Sala ${B.f.hall}</span><span class="pill">${LAYOUT.reduce((a,r)=>a+r[1],0)} lugares</span><span class="pill">${B.f.fmt}</span><span class="pill age">${ageLbl(B.f)}</span></div>
+  let h=`<div class="hallbar"><span class="pill">Sala ${B.s.hall}</span><span class="pill">${LAYOUT.reduce((a,r)=>a+r[1],0)} lugares</span><span class="pill">${B.f.fmt}</span><span class="pill age">${ageLbl(B.f)}</span></div>
   <div class="picker"><span class="small">Quantas pessoas?</span><div class="q"><button id="qm" aria-label="Menos">−</button><span id="qv">${B.want}</span><button id="qp" aria-label="Mais">+</button></div><button class="btn btn-gold btn-sm" id="best">${I("sparkle")} Melhores lugares</button><button class="btn btn-line btn-sm" id="clr">Limpar</button></div>
   <div class="screenwrap"><div class="screen">ECRÃ</div></div><div class="hallscroll"><div class="seats">`;
   LAYOUT.forEach(([L,n])=>{if(L==="AW")h+=`<div class="row gapr"></div>`;h+=`<div class="row"><span class="lbl">${L}</span>`;
@@ -1186,7 +1214,7 @@ function stepPay(){
    <h4 class="blk-t" style="margin-top:0">Resumo</h4>
    <div class="box">
     <div class="ln"><b>${B.f.title}</b><span>${B.f.fmt}</span></div>
-    <div class="ln small"><span>${fmtDay(B.s.at)} · ${B.s.time} · Sala ${B.f.hall}</span></div>
+    <div class="ln small"><span>${fmtDay(B.s.at)} · ${B.s.time} · Sala ${B.s.hall}</span></div>
     <div class="ln"><span>Lugares</span><span>${seats.join(", ")}</span></div>
     ${Object.entries(B.types).filter(x=>x[1]).map(([k,n])=>`<div class="ln"><span>${n}× ${PRICES.find(p=>p.k===k).n}</span><span>${mt(n*unit(k))}</span></div>`).join("")}
     <div class="ln small"><span>Taxa de reserva online</span><span class="small">versão oficial</span></div>
@@ -1208,13 +1236,13 @@ function pay(){
   $("#dFoot").innerHTML=`<div class="tot">A processar<b>${mt(totals().all)}</b></div>`;
   setTimeout(()=>{
     const code="NM-"+(Date.now()%1e8).toString(36).toUpperCase().padStart(6,"0");
-    const t={code,ses:B.s.ses,fid:B.f.id,date:B.s.date,time:B.s.time,hall:B.f.hall,fmt:B.f.fmt,seats:sortSeats(B.seats),name:B.name,total:totals().all,pay:m.n,demo:true};
+    const t={code,ses:B.s.ses,fid:B.f.id,date:B.s.date,time:B.s.time,hall:B.s.hall,fmt:B.f.fmt,seats:sortSeats(B.seats),name:B.name,total:totals().all,pay:m.n,demo:true};
     const all=store.get("nm_tix",[]);all.push(t);store.set("nm_tix",all);
     B.ticket=t;B.step=3;render();updTix();confetti();
   },2200);
 }
 function ticketHTML(t){
-  const f=FILMS.find(x=>x.id===t.fid),d=dObj(t.date);
+  const f=ALL_FILMS.find(x=>x.id===t.fid),d=dObj(t.date);
   return `<div class="ticket"><div class="top"><img src="${P(f.id)}" alt=""><h4><small><img src="${LOGO}" alt="Nu Metro" style="height:14px;display:inline-block;vertical-align:-2px;margin-right:6px">MAPUTO</small>${f.title}</h4></div>
    <div class="bdy"><div class="wm"><span>DEMONSTRAÇÃO · NÃO VÁLIDO</span></div>
     <div class="g"><div><small>Data</small><b>${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}</b></div><div><small>Hora</small><b>${t.time}</b></div><div><small>Sala</small><b>${t.hall} · ${t.fmt}</b></div>
@@ -1240,13 +1268,13 @@ function stepDone(){
   drawQR();
   $("#dFoot").innerHTML=`<div class="tot">Pagamento (simulação)<b>${mt(t.total)}</b></div><div class="acts"><button class="btn btn-red" id="nx">Concluir</button></div>`;$("#nx").onclick=closeD;
 }
-function gcal(f,s,txt){const e=new Date(s.at.getTime()+(f.min+15)*6e4),u=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+function gcal(f,s,txt){const e=new Date(s.at.getTime()+((f.min||150)+15)*6e4),u=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(f.title+" · Nu Metro Maputo")+"&dates="+u(s.at)+"/"+u(e)+"&details="+encodeURIComponent(txt)+"&location="+encodeURIComponent("Nu Metro, Gloria Mall, Av. da Marginal, Maputo")}
 function updTix(){const n=store.get("nm_tix",[]).length;$("#tixN").hidden=!n;$("#tixN").textContent=n}
 $("#myTix").onclick=()=>{
   const all=store.get("nm_tix",[]).slice().reverse();clearInterval(holdT);$("#dTimer").hidden=true;
   head("","Os meus bilhetes",`${all.length} compra(s) neste dispositivo`);$("#steps").innerHTML="";
-  $("#dBody").innerHTML=all.length?`<div class="mytix">${all.map((t,i)=>{const d=dObj(t.date);return `<div class="it"><img src="${P(t.fid)}" alt=""><div><b>${FILMS.find(f=>f.id===t.fid).title}</b><div class="small">${fmtDay(d)} · ${t.time} · Sala ${t.hall} · ${t.seats.join(", ")}</div></div><button class="btn btn-line btn-sm" data-i="${i}">Ver bilhete</button></div>`}).join("")}</div><div id="tv" style="margin-top:30px;max-width:460px"></div>`
+  $("#dBody").innerHTML=all.length?`<div class="mytix">${all.map((t,i)=>{const d=dObj(t.date);return `<div class="it"><img src="${P(t.fid)}" alt=""><div><b>${ALL_FILMS.find(f=>f.id===t.fid).title}</b><div class="small">${fmtDay(d)} · ${t.time} · Sala ${t.hall} · ${t.seats.join(", ")}</div></div><button class="btn btn-line btn-sm" data-i="${i}">Ver bilhete</button></div>`}).join("")}</div><div id="tv" style="margin-top:30px;max-width:460px"></div>`
    :`<div class="empty">${I("ticket","lg")}<br><br>Ainda não tens bilhetes neste dispositivo.</div>`;
   $$("#dBody [data-i]").forEach(b=>b.onclick=()=>{$("#tv").innerHTML=ticketHTML(all[b.dataset.i]);drawQR();$("#tv").scrollIntoView({behavior:"smooth"})});
   $("#dFoot").innerHTML=`<div class="tot">&nbsp;</div><div class="acts">${all.length?'<button class="btn btn-line" id="clrT">Apagar histórico</button>':""}<a class="btn btn-red" href="#programacao" id="gp">Comprar bilhetes</a></div>`;
@@ -1257,9 +1285,9 @@ $("#myTix").onclick=()=>{
 /* ================================================================= soon */
 function renderSoon(){
   const rem=store.get("nm_rem",[]);
-  $("#soon").innerHTML=SOON.map(s=>{const o=dObj(s.d);return `<div class="sc"><div class="art"><img src="${P(s.id)}" alt="Cartaz de ${s.t}" loading="lazy"><div class="date"><b>${o.getDate()}</b><small>${MO[o.getMonth()].toUpperCase()} ${String(o.getFullYear()).slice(2)}</small></div></div>
-   <div class="in"><h4>${s.t}</h4><div class="meta">${s.g}${s.age?" · "+(s.age==="PG"?"PG":"M/"+s.age):""}</div><div class="cdown" data-d="${s.d}"></div>
-   <div style="display:grid;grid-template-columns:auto 1fr;gap:8px"><button class="btn btn-line btn-sm" data-tr="${s.id}" aria-label="Ver trailer de ${s.t}">${I("play")} Trailer</button><button class="btn ${rem.includes(s.id)?"btn-red":"btn-line"} btn-sm" data-r="${s.id}">${rem.includes(s.id)?I("check")+" Activo":I("bell")+" Lembrar-me"}</button></div></div></div>`}).join("");
+  $("#soon").innerHTML=SOON.map(s=>{const o=dObj(s.d);return `<div class="sc"><div class="art"><img src="${P(s.id)}" alt="Cartaz de ${s.t}" loading="lazy">${s.tbc?`<div class="date"><b style="font-size:16px;padding:4px 0">Em breve</b><small>MAPUTO</small></div>`:`<div class="date"><b>${o.getDate()}</b><small>${MO[o.getMonth()].toUpperCase()} ${String(o.getFullYear()).slice(2)}</small></div>`}</div>
+   <div class="in"><h4>${s.t}</h4><div class="meta">${s.g}${s.age?" · "+(s.age==="PG"?"PG":"M/"+s.age):""}</div>${s.tbc?`<div class="note" style="margin:14px 0"><span>Já estreou noutros cinemas Nu Metro. <b>Data em Maputo a confirmar.</b></span></div>`:`<div class="cdown" data-d="${s.d}"></div>`}
+   <div style="display:grid;grid-template-columns:${HAS_TR.has(s.id)?"auto 1fr":"1fr"};gap:8px">${HAS_TR.has(s.id)?`<button class="btn btn-line btn-sm" data-tr="${s.id}" aria-label="Ver trailer de ${s.t}">${I("play")} Trailer</button>`:""}<button class="btn ${rem.includes(s.id)?"btn-red":"btn-line"} btn-sm" data-r="${s.id}">${rem.includes(s.id)?I("check")+" Activo":I("bell")+" Lembrar-me"}</button></div></div></div>`}).join("");
   $$("#soon .sc").forEach((el,i)=>attachPreview(el,SOON[i].id));
   $$("#soon [data-tr]").forEach(b=>b.onclick=()=>jumpTrailer(b.dataset.tr));
   $$("#soon [data-r]").forEach(b=>b.onclick=()=>{let r=store.get("nm_rem",[]);const k=b.dataset.r,on=!r.includes(k);r=on?[...r,k]:r.filter(x=>x!==k);store.set("nm_rem",r);if(typeof renderTList==="function")renderTList();
@@ -1279,6 +1307,7 @@ let mainP=null;
 const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function heroVideo(f){
   const box=$("#hvid");box.classList.remove("on");if(reduced)return;
+  if(!HAS_TR.has(f.id)){heroV.pause();heroV.removeAttribute("src");heroV.load();return}
   setTimeout(()=>{heroV.src=TR(f.id);heroV.poster=P(f.id);heroV.muted=!heroSound;heroV.load()},box.classList.contains("on")?400:0);
 }
 heroV.addEventListener("loadedmetadata",()=>{try{heroV.currentTime=Math.min(6,heroV.duration/10)}catch(e){};if(!heroHold&&!(tVisible&&tStarted))heroV.play().catch(()=>{heroV.muted=true;heroV.play().catch(()=>{})})});
@@ -1289,13 +1318,13 @@ $("#hSound").onclick=()=>{heroSound=!heroSound;const b=$("#hSound");b.classList.
 $("#hPause").onclick=()=>{heroHold=!heroHold;const b=$("#hPause");b.classList.toggle("on",heroHold);b.innerHTML=I(heroHold?"play":"pause");b.setAttribute("aria-label",heroHold?"Continuar":"Pausar");
   $("#thumbs").classList.toggle("paused",heroHold);heroHold?heroV.pause():heroV.play().catch(()=>{})};
 
-const TRAILERS=[...FILMS.map(f=>({id:f.id,t:f.title+(f.sub?" — "+f.sub:""),now:true,f})),...SOON.map(s=>({id:s.id,t:s.t,now:false,s}))];
+const TRAILERS=[...FILMS.filter(f=>HAS_TR.has(f.id)).map(f=>({id:f.id,t:f.title+(f.sub?" — "+f.sub:""),now:true,f})),...SOON.filter(s=>HAS_TR.has(s.id)).map(s=>({id:s.id,t:s.t,now:false,s}))];
 function renderTList(){
-  $("#tlist").innerHTML=TRAILERS.map((x,i)=>{const o=x.now?null:dObj(x.s.d);return `<button class="titem ${i===tI?"on":""}" data-t="${i}"><img src="${P(x.id)}" alt=""><span><b>${x.t}</b><small>${x.now?`Em cartaz · Sala ${x.f.hall} · ${dur(x.f.min)}`:`Estreia ${o.getDate()} ${MO[o.getMonth()]} ${o.getFullYear()}`}</small></span><span><span class="tag ${x.now?"now":""}">${x.now?"Em cartaz":"Brevemente"}</span><span class="eq"><i></i><i></i><i></i></span></span></button>`}).join("");
+  $("#tlist").innerHTML=TRAILERS.map((x,i)=>{const o=x.now?null:dObj(x.s.d);return `<button class="titem ${i===tI?"on":""}" data-t="${i}"><img src="${P(x.id)}" alt=""><span><b>${x.t}</b><small>${x.now?`Em cartaz · Sala ${x.f.hall} · ${dur(x.f.min)}`:(x.s.tbc?"Data em Maputo a confirmar":`Estreia ${o.getDate()} ${MO[o.getMonth()]} ${o.getFullYear()}`)}</small></span><span><span class="tag ${x.now?"now":""}">${x.now?"Em cartaz":"Brevemente"}</span><span class="eq"><i></i><i></i><i></i></span></span></button>`}).join("");
   $$("#tlist [data-t]").forEach(b=>b.onclick=()=>playT(+b.dataset.t,true));
   const x=TRAILERS[tI],nx=x.now?nextOf(x.f):null;
   $("#tTitle").textContent=x.t;
-  $("#tMeta").textContent=x.now?`${ageLbl(x.f)} · ${x.f.genre.join(" · ")} · ${nx?"Próxima sessão "+fmtDay(nx.at)+" às "+nx.time:"Sem sessões"}`:`${x.s.g} · Estreia prevista ${dObj(x.s.d).getDate()} ${MO[dObj(x.s.d).getMonth()]}`;
+  $("#tMeta").textContent=x.now?`${ageLbl(x.f)} · ${x.f.genre.join(" · ")} · ${nx?"Próxima sessão "+fmtDay(nx.at)+" às "+nx.time:"Sem sessões"}`:`${x.s.g} · ${x.s.tbc?"Data em Maputo a confirmar":"Estreia prevista "+dObj(x.s.d).getDate()+" "+MO[dObj(x.s.d).getMonth()]}`;
   const rem=store.get("nm_rem",[]);
   $("#tActs").innerHTML=`<button class="btn btn-line btn-sm" id="tPrev" aria-label="Anterior">${I("arrowL")}</button><button class="btn btn-line btn-sm" id="tNext" aria-label="Seguinte">${I("arrowR")}</button>`+
     (x.now?`<button class="btn btn-red btn-sm" id="tBuy" ${nx?"":"disabled"}>Comprar bilhete ${I("arrowR")}</button>`:`<button class="btn ${rem.includes(x.id)?"btn-red":"btn-line"} btn-sm" id="tRem">${rem.includes(x.id)?I("check")+" Lembrete activo":I("bell")+" Lembrar-me"}</button>`);
@@ -1321,12 +1350,12 @@ function playT(i,user){
 }
 $("#tcover").onclick=()=>{if(!tStarted)startMain();mainV.muted=false;mainV.play().catch(()=>{});$("#tcover").classList.add("off")};
 new IntersectionObserver(es=>es.forEach(e=>{tVisible=e.isIntersecting;if(tVisible){startMain();mainV.play().catch(()=>{});heroV.pause()}else{mainV.pause();if(!heroHold)heroV.play().catch(()=>{})}}),{threshold:.35}).observe($("#trailers"));
-function jumpTrailer(id){const i=TRAILERS.findIndex(x=>x.id===id);go("trailers");setTimeout(()=>playT(i,true),500)}
+function jumpTrailer(id){const i=TRAILERS.findIndex(x=>x.id===id);if(i<0)return;go("trailers");setTimeout(()=>playT(i,true),500)}
 
 /* pré-visualização ao passar o rato nos cartazes (desktop) */
 const canHover=matchMedia("(hover:hover) and (pointer:fine)").matches;
 function attachPreview(card,id){
-  if(!canHover||reduced)return;let tm;const p=card.querySelector(".poster,.art");if(!p)return;
+  if(!canHover||reduced||!HAS_TR.has(id))return;let tm;const p=card.querySelector(".poster,.art");if(!p)return;
   card.addEventListener("mouseenter",()=>{tm=setTimeout(()=>{if(p.querySelector(".pv"))return;const d=document.createElement("div");d.className="pv";
     d.innerHTML=`<video src="${PV(id)}" muted loop playsinline autoplay preload="auto"></video>`;
     p.insertBefore(d,p.querySelector(".badges")||null);

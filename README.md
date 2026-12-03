@@ -25,5 +25,6 @@ assets/previews/*.mp4      clips de 12 s para as pré-visualizações
 ## Actualizar a programação
 
 No `index.html`, editar `const FILMS=[...]`. Cada sessão segue o formato
-`"AAAA-MM-DD": [["HH:MM", idDaSessão], ...]`. O `idDaSessão` é o parâmetro
-`ses` do link de reserva oficial da Nu Metro.
+`"AAAA-MM-DD": [["HH:MM", idDaSessão, sala], ...]`. O `idDaSessão` é o parâmetro
+`ses` do link de reserva oficial da Nu Metro. Filmes sem sessões futuras e dias já
+passados saem do site automaticamente. Filmes sem cartaz recebem um cartaz provisório com o título.
