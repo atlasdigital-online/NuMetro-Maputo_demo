@@ -738,7 +738,7 @@ footer a:hover{color:var(--fg)}
         <div class="price">
           <small>Bom saber</small>
           <ul>
-            <li><span>Tarifas para criança, estudante e sénior<br><span class="pill soon" style="margin-top:6px">Versão oficial</span></span></li>
+            <li><span>Tarifas para criança, estudante e sénior<br><span class="pill soon" style="margin-top:6px;width:max-content">Versão oficial</span></span></li>
             <li>Valores de referência publicados pela Nu Metro Maputo (2024). Confirma na bilheteira.</li>
             <li>Dúvidas: <a href="tel:+258850243420" style="text-decoration:underline">85 024 3420</a></li>
           </ul>
@@ -841,7 +841,7 @@ footer a:hover{color:var(--fg)}
 const LOGO="assets/logo/numetro-wordmark.png";     // logótipo oficial Nu Metro (wordmark)
 const LOGO_ICON="assets/logo/numetro-icon.png"; // símbolo "N" com estrela
 const CIN=39;             // id do cinema no sistema Nu Metro (Maputo)
-const POSTERS={"fk": {"src": "assets/posters/fk.webp"}, "hx": {"src": "assets/posters/hx.webp"}, "vp": {"src": "assets/posters/vp.webp"}, "rm": {"src": "assets/posters/rm.webp"}, "cat": {"src": "assets/posters/cat.webp"}, "av": {"src": "assets/posters/av.webp"}, "dn": {"src": "assets/posters/dn.webp"}, "vn": {"src": "assets/posters/vn.webp"}, "cb": {"src": "assets/posters/cb.webp"}};
+const POSTERS={"fk": {"src": "assets/posters/fk.webp"}, "hx": {"src": "assets/posters/hx.webp"}, "vp": {"src": "assets/posters/vp.webp"}, "rm": {"src": "assets/posters/rm.webp"}, "cat": {"src": "assets/posters/cat.webp"}, "av": {"src": "assets/posters/av.webp"}, "dn": {"src": "assets/posters/dn.webp"}, "vn": {"src": "assets/posters/vn.webp"}, "cb": {"src": "assets/posters/cb.webp"}, "jm": {"src": "assets/posters/jm.webp"}, "ab": {"src": "assets/posters/ab.webp"}, "mt": {"src": "assets/posters/mt.webp"}};
 const PRICES=[            // null = tarifa a definir na versão oficial
  {k:"ad",n:"Adulto",d:"Preço de referência 2D",p:450},
  {k:"cr",n:"Criança",d:"Até 12 anos",p:null},
@@ -886,7 +886,7 @@ const SOON=[ // tbc: estreia internacional já passou mas ainda sem sessões em 
  {id:"ab",t:"The Angry Birds Movie 3",g:"Animação",d:"2026-12-25",age:"PG"},
  {id:"cb",t:"Children of Blood and Bone",g:"Fantasia · Aventura",d:"2027-01-15",age:"PG"}
 ];
-const HAS_TR=new Set(["fk","hx","vp","rm","cat","av","dn","vn","cb"]); // trailers em assets/trailers/
+const HAS_TR=new Set(["fk","hx","vp","rm","cat","av","dn","vn","cb","mt"]); // trailers em assets/trailers/
 const ACCENT={mt:"#d99a2b",jm:"#3fae4a",ab:"#e8402b",fk:"#e0262a",hx:"#2f8fd6",vp:"#d1262c",rm:"#ff8a2a",cat:"#e0262a",vn:"#d8262f",av:"#7fd16a",dn:"#e08a3a",cb:"#c84bd6"};
 /* Disposição da sala segundo o sistema de reservas Nu Metro (frente → fundo) */
 const LAYOUT=[["K",17],["J",14],["H",14],["G",14],["F",14],["E",14],["D",14],["C",18],["B",18],["A",15],["AW",2]];
